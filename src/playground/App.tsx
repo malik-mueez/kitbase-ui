@@ -16,21 +16,20 @@ const VIEWPORTS = [
   { id: "desktop", label: "Desktop", width: 0, icon: "M3 4h18a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Zm5 17h8m-4-4v4" },
 ] as const;
 
-const PRESETS = ["#6366f1", "#0ea5e9", "#10b981", "#f59e0b", "#ef4444", "#ec4899", "#18181b"];
-const CATEGORIES = ["Dashboard", "Charts", "Data", "Filters", "Loaders", "Overlays", "Forms", "Navigation", "Portfolio", "Signature", "Actions", "Display", "Feedback"] as const;
+const PRESETS = ["#0d9488", "#2563eb", "#7c3aed", "#ea580c", "#e11d48", "#18181b"];
+const CATEGORIES = ["Foundations", "Layout", "Actions", "Forms", "Data", "Display", "Feedback", "Overlays", "Loaders", "Navigation", "Filters", "Dashboard", "Charts"] as const;
 
 const FONTS = [
-  { label: "Bricolage Grotesque", value: '"Bricolage Grotesque", ui-sans-serif, sans-serif' },
-  { label: "Fraunces (serif)", value: '"Fraunces", ui-serif, Georgia, serif' },
-  { label: "Unbounded", value: '"Unbounded", ui-sans-serif, sans-serif' },
+  { label: "Plus Jakarta Sans", value: '"Plus Jakarta Sans", ui-sans-serif, sans-serif' },
+  { label: "Inter", value: '"Inter", ui-sans-serif, sans-serif' },
   { label: "System", value: "ui-sans-serif, system-ui, sans-serif" },
 ];
 
 const THEME_PRESETS = [
-  { name: "Studio", primary: "#6366f1", radius: 0.5, font: FONTS[0].value },
-  { name: "Editorial", primary: "#0f766e", radius: 0.25, font: FONTS[1].value },
-  { name: "Loud", primary: "#db2777", radius: 1, font: FONTS[2].value },
-  { name: "Quiet", primary: "#18181b", radius: 0.375, font: FONTS[3].value },
+  { name: "Brand", primary: "#0d9488", radius: 0.5, font: FONTS[0].value },
+  { name: "Ocean", primary: "#2563eb", radius: 0.375, font: FONTS[1].value },
+  { name: "Sunset", primary: "#ea580c", radius: 0.75, font: FONTS[0].value },
+  { name: "Mono", primary: "#18181b", radius: 0.25, font: FONTS[2].value },
 ];
 type CodeTab = "jsx" | "tsx" | "source";
 
@@ -74,19 +73,19 @@ export function App() {
   // Preview follows the app theme; the Light/Dark switch above the preview overrides it until the app theme changes
   const [previewDark, setPreviewDark] = useState(appDark);
   useEffect(() => setPreviewDark(appDark), [appDark]);
-  const [activeId, setActiveId] = useState(() => (location.hash.slice(1) || "dashboard-page"));
+  const [activeId, setActiveId] = useState(() => (location.hash.slice(1) || "foundations"));
   const entry = registry.find((e) => e.id === activeId) ?? registry[0];
   const [values, setValues] = useState<Values>(() => defaultsFor(entry));
   const [className, setClassName] = useState("");
   const [viewport, setViewport] = useState<(typeof VIEWPORTS)[number]["id"]>("desktop");
   const [codeTab, setCodeTab] = useState<CodeTab>("jsx");
-  const [primary, setPrimary] = useState(() => store("pg:primary", "#6366f1"));
-  const [radius, setRadius] = useState(() => store("pg:radius", 0.5));
-  const [font, setFont] = useState(() => store("pg:font", FONTS[0].value));
+  const [primary, setPrimary] = useState(() => store("pg2:primary", "#0d9488"));
+  const [radius, setRadius] = useState(() => store("pg2:radius", 0.5));
+  const [font, setFont] = useState(() => store("pg2:font", FONTS[0].value));
   const [query, setQuery] = useState("");
 
-  useEffect(() => { document.title = `${brand.name} — Playground`; }, []);
-  useEffect(() => { save("pg:primary", primary); save("pg:radius", radius); save("pg:font", font); }, [primary, radius, font]);
+  useEffect(() => { document.title = `${brand.name} — Style guide`; }, []);
+  useEffect(() => { save("pg2:primary", primary); save("pg2:radius", radius); save("pg2:font", font); }, [primary, radius, font]);
 
   const select = (id: string) => {
     const next = registry.find((e) => e.id === id)!;
@@ -265,7 +264,7 @@ export function App() {
             </div>
             <label className="block">
               <span className="flex justify-between font-mono text-xs text-zinc-600 dark:text-zinc-400"><span>--ui-radius</span><span>{radius}rem</span></span>
-              <input type="range" min={0} max={1.5} step={0.125} value={radius} onChange={(e) => setRadius(Number(e.target.value))} className="mt-1 w-full accent-indigo-600" />
+              <input type="range" min={0} max={1.5} step={0.125} value={radius} onChange={(e) => setRadius(Number(e.target.value))} className="mt-1 w-full accent-teal-600" />
             </label>
             <div className="mt-3 overflow-hidden rounded-lg border border-zinc-200 bg-zinc-50 dark:border-transparent dark:bg-zinc-950">
               <div className="flex items-center justify-between border-b border-zinc-200 px-2 py-1.5 dark:border-zinc-800">

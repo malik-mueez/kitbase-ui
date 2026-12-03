@@ -8,20 +8,6 @@ export { Switch, type SwitchProps } from "./components/Switch";
 export { Tabs, type TabsProps, type TabItem } from "./components/Tabs";
 export { cn } from "./utils/cn";
 
-// Signature components
-export { SpotlightCard, type SpotlightCardProps } from "./components/SpotlightCard";
-export { GlowButton, type GlowButtonProps } from "./components/GlowButton";
-export { Magnetic, type MagneticProps } from "./components/Magnetic";
-export { Marquee, type MarqueeProps } from "./components/Marquee";
-export { ScrambleText, type ScrambleTextProps } from "./components/ScrambleText";
-
-// Portfolio blocks
-export { PortfolioHero, type PortfolioHeroProps } from "./blocks/PortfolioHero";
-export { ProjectGrid, type ProjectGridProps, type Project } from "./blocks/ProjectGrid";
-export { ExperienceTimeline, type ExperienceTimelineProps, type ExperienceItem } from "./blocks/ExperienceTimeline";
-export { SkillsMarquee, type SkillsMarqueeProps } from "./blocks/SkillsMarquee";
-export { ContactSection, type ContactSectionProps, type SocialLink } from "./blocks/ContactSection";
-export { PortfolioPage, type PortfolioPageProps } from "./blocks/PortfolioPage";
 
 // Dashboard kit
 export { Icon, iconNames, renderIcon, type IconName, type IconProps } from "./dashboard/icons";
@@ -35,3 +21,27 @@ export { Popover, DropdownMenu, Tooltip, Modal, Drawer, ToastProvider, useToast,
 export { Checkbox, RadioGroup, Textarea, NumberInput, Slider, Rating, FileDropzone, TagInput, PinInput, type CheckboxProps, type RadioGroupProps, type RadioOption, type TextareaProps, type NumberInputProps, type SliderProps, type RatingProps, type FileDropzoneProps, type TagInputProps, type PinInputProps } from "./dashboard/FormControls";
 export { DashboardPage, type DashboardPageProps, type DashboardOrder } from "./blocks/DashboardPage";
 export { useTheme, applyTheme, ThemeToggle, type ThemeMode, type ThemeToggleProps } from "./dashboard/Theme";
+
+// Foundations
+export { ConfigProvider, type ConfigProviderProps, type ThemeTokens } from "./components/ConfigProvider";
+export { Typography, Title, Text, Paragraph, Link, type TitleProps, type TextProps, type ParagraphProps, type LinkProps, type TextTone } from "./components/Typography";
+export { Flex, Space, Row, Col, Divider, type FlexProps, type SpaceProps, type RowProps, type ColProps, type DividerProps } from "./components/Layout";
+
+// Data entry & display
+export { Form, FormItem, useForm, useFormContext, type FormProps, type FormItemProps, type FormInstance, type FieldControl, type Rule } from "./components/Form";
+export { DatePicker, TimePicker, type DatePickerProps, type TimePickerProps } from "./components/DatePicker";
+export { Tag, type TagProps, type TagColor } from "./components/Tag";
+export { Image, type ImageProps } from "./components/Image";
+export { List, ListItem, type ListProps, type ListItemProps } from "./components/List";
+
+// Feedback
+export { Popconfirm, type PopconfirmProps } from "./components/Popconfirm";
+export { message } from "./components/message";
+
+// antd-style aliases, so code moving over from antd keeps familiar names
+export { Stepper as Steps } from "./dashboard/Navigation";
+export { EmptyState as Empty, Accordion as Collapse } from "./dashboard/Widgets";
+export { Spinner as Spin, ProgressBar as Progress } from "./dashboard/Loaders";
+export { DropdownMenu as Dropdown } from "./dashboard/Overlays";
+export { SegmentedControl as Segmented } from "./dashboard/Filters";
+export { NumberInput as InputNumber, FileDropzone as Upload } from "./dashboard/FormControls";

@@ -7,7 +7,7 @@
 }
 
 :root {
-  --ui-primary: #6366f1;
+  --ui-primary: #0d9488;
   --ui-primary-foreground: #ffffff;
   --ui-radius: 0.5rem;
 }
@@ -17,12 +17,9 @@
 }
 
 :root {
-  --ui-font-display: ui-sans-serif, system-ui, sans-serif;
+  --ui-font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
 }
 
-@keyframes ui-marquee {
-  to { transform: translateX(-50%); }
-}
 
 /* ── Dashboard motion ─────────────────────────────────────────── */
 @keyframes ui-shimmer { 100% { transform: translateX(100%); } }

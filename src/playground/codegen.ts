@@ -77,3 +77,22 @@ function addSpread(body: string) {
   }
   return body;
 }
+export function toJs(value: unknown, depth = 0): string {
+  const pad = "  ".repeat(depth + 1);
+  const end = "  ".repeat(depth);
+  if (Array.isArray(value)) {
+    if (value.every((v) => typeof v !== "object")) {
+      const flat = `[${value.map((v) => toJs(v)).join(", ")}]`;
+      if (flat.length < 70) return flat;
+      return `[\n${value.map((v) => pad + toJs(v)).join(",\n")},\n${end}]`;
+    }
+    return `[\n${value.map((v) => pad + toJs(v, depth + 1)).join(",\n")},\n${end}]`;
+  }
+  if (value && typeof value === "object") {
+    const entries = Object.entries(value).filter(([, v]) => v !== undefined);
+    const flat = `{ ${entries.map(([k, v]) => `${/^\w+$/.test(k) ? k : JSON.stringify(k)}: ${toJs(v)}`).join(", ")} }`;
+    if (flat.length < 90 && !flat.includes("\n")) return flat;
+    return `{\n${entries.map(([k, v]) => `${pad}${k}: ${toJs(v, depth + 1)}`).join(",\n")},\n${end}}`;
+  }
+  return JSON.stringify(value);
+}

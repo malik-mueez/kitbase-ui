@@ -16,7 +16,7 @@ export default defineConfig({
       fileName: (format) => (format === "es" ? "index.js" : "index.cjs"),
     },
     rollupOptions: {
-      external: ["react", "react-dom", "react/jsx-runtime", "clsx", "tailwind-merge"],
+      external: ["react", "react-dom", "react-dom/client", "react/jsx-runtime", "clsx", "tailwind-merge"],
       output: { assetFileNames: "styles.css" },
     },
   },

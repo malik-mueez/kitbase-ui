@@ -7,7 +7,7 @@ import {
   ThemeToggle, ToastProvider, Tooltip, Topbar, UserCard, useToast, Widget, type Column, type DashboardOrder,
 } from "../lib";
 import { activity, channels, funnel, heatmap, nav, orders, quickActions, revenue, salesByRegion, stats, statusTabs, topSellers } from "./dashboardData";
-import { toJs } from "./portfolioData";
+import { toJs } from "./codegen";
 import { diff, el } from "./codegen";
 import type { ComponentEntry, Values } from "./registry";
 
