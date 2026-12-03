@@ -1,0 +1,6 @@
+/* Compiled into dist/styles.css for apps that don't run Tailwind */
+@import "tailwindcss" source(none);
+@source "./components";
+@source "./blocks";
+@source "./dashboard";
+@import "./theme.css";
