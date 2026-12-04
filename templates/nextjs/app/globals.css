@@ -1,0 +1,15 @@
+@import "tailwindcss";
+@import "kitebase/styles.css";
+
+/* Scan your own files for Tailwind classes; Kitebase's classes ship pre-built in styles.css */
+@source "../app";
+@source "../lib";
+
+:root {
+  --ui-font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --ui-font-display: var(--font-poppins), var(--font-inter), ui-sans-serif, sans-serif;
+  /* Brand colour: change this one line to re-theme every component */
+  --ui-primary: #155dfc;
+}
+
+html, body { height: 100%; }
