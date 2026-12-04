@@ -124,7 +124,8 @@ export function SiteHeader({ tabs, activeTab, onTab, entries, tabOf, onOpen, acc
       </div>
 
       {/* Section links */}
-      <nav aria-label="Sections" className="hidden min-w-0 items-center gap-0.5 overflow-x-auto lg:flex">
+      <nav aria-label="Sections" className="hidden min-w-0 items-center gap-0.5 lg:flex">
+        <div className="flex min-w-0 items-center gap-0.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {tabs.map((tab) => (
           <button key={tab.id} onClick={() => onTab(tab.id)} aria-current={tab.id === activeTab ? "page" : undefined}
             className="relative shrink-0 px-2.5 py-4 text-sm whitespace-nowrap text-zinc-700 transition hover:text-zinc-950 dark:text-zinc-300 dark:hover:text-white"
@@ -134,8 +135,9 @@ export function SiteHeader({ tabs, activeTab, onTab, entries, tabOf, onOpen, acc
             {tab.id === activeTab && <span className="absolute inset-x-2.5 bottom-0 h-0.5 rounded-full" style={{ background: accent }} />}
           </button>
         ))}
-        <div ref={resBox} className="relative">
-          <button onClick={() => setRes(!res)} aria-expanded={res} className="flex items-center gap-1 px-2.5 py-4 text-sm text-zinc-700 hover:text-zinc-950 dark:text-zinc-300 dark:hover:text-white">
+        </div>
+        <div ref={resBox} className="relative shrink-0">
+          <button onClick={() => setRes(!res)} aria-expanded={res} className="flex items-center gap-1 whitespace-nowrap px-2.5 py-4 text-sm text-zinc-700 hover:text-zinc-950 dark:text-zinc-300 dark:hover:text-white">
             {t.resources}<Svg d="m6 9 6 6 6-6" className="size-3.5" />
           </button>
           {res && (
