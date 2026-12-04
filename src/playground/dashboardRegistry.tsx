@@ -2,11 +2,11 @@ import { useState } from "react";
 import {
   Accordion, ActivityFeed, AreaChart, BarChart, Breadcrumbs, Button, CardGridSkeleton, ChartSkeleton, Checkbox, DashboardPage, DataTable, DateRangePicker, Descriptions, DonutChart,
   Drawer, DropdownMenu, EmptyState, FileDropzone, FilterBar, FilterChips, FunnelChart, Heatmap, Icon, iconNames, LineChart, ListSkeleton, LoadingOverlay, Modal, MultiSelect,
-  NumberInput, PageHeader, Pagination, PinInput, Popover, ProgressBar, ProgressList, ProgressRing, QuickActions, RadioGroup, Rating, Result, SearchInput, SectionHeader,
+  NumberInput, PageHeader, Pagination, PinInput, PortalSidebar, Popover, ProgressBar, ProgressList, ProgressRing, QuickActions, RadioGroup, Rating, Result, SearchInput, SectionHeader,
   SegmentedControl, Select, Sidebar, Slider, Sparkline, Spinner, StatCard, StatSkeleton, StatusTabs, StatusTag, Stepper, TableSkeleton, TagInput, Textarea, TextSkeleton,
   ThemeToggle, ToastProvider, Tooltip, Topbar, UserCard, useToast, Widget, type Column, type DashboardOrder,
 } from "../lib";
-import { activity, channels, funnel, heatmap, nav, orders, quickActions, revenue, salesByRegion, stats, statusTabs, topSellers } from "./dashboardData";
+import { activity, channels, funnel, heatmap, nav, orders, portalNav, quickActions, revenue, salesByRegion, stats, statusTabs, topSellers } from "./dashboardData";
 import { toJs } from "./codegen";
 import { diff, el } from "./codegen";
 import type { ComponentEntry, Values } from "./registry";
@@ -25,6 +25,24 @@ function SidebarDemo({ variant, collapsed, indicator, footer, className }: { var
       <Sidebar key={String(collapsed)} groups={nav} activeId={active} onSelect={(i) => setActive(i.id)} variant={variant as never} collapsed={c} onCollapsedChange={setC} indicator={indicator as never} title="Sunline" className={cx(variant === "floating" && "h-[calc(100%-1.5rem)]", className)}
         footer={footer ? <UserCard name="Ayesha Khan" email="ayesha@sunline.io" collapsed={c} menu={[{ label: "Profile", icon: "user" }, { type: "divider" }, { label: "Log out", icon: "logout", danger: true }]} /> : undefined} />
       <div className="flex-1 p-8 text-sm text-zinc-500">Active: <b className="text-zinc-900 dark:text-white">{active}</b></div>
+    </div>
+  );
+}
+
+function PortalSidebarDemo({ variant, activeStyle, collapsed, floating, drawer, className }: { variant: string; activeStyle: string; collapsed: boolean; floating: boolean; drawer: boolean; className: string }) {
+  const [active, setActive] = useState("offers-received");
+  const [c, setC] = useState(collapsed);
+  const [open, setOpen] = useState(true);
+  return (
+    <div className="flex h-[640px] bg-[var(--ui-bg-layout)]">
+      <PortalSidebar key={String(collapsed) + drawer} groups={portalNav} activeId={active} onSelect={(i) => setActive(i.id)} variant={variant as never} activeStyle={activeStyle as never}
+        collapsed={c} onCollapsedChange={setC} floating={floating} drawer={drawer} open={open} onOpenChange={setOpen} subtitle="Powered by Sunhub"
+        user={{ name: "Ayesha Khan", email: "ayesha@sunhub.com" }} onLogout={() => {}} storageKey="pg:portal-sidebar" className={className} />
+      <div className="m-3 flex-1 rounded-[20px] bg-[var(--ui-surface)] p-8 text-sm text-[var(--ui-text)] shadow-[var(--ui-shadow-card)]">
+        {drawer && <button type="button" onClick={() => setOpen(true)} className="mb-4 rounded-md bg-primary px-3 py-1.5 text-white">Open menu</button>}
+        <p>Active: <b className="text-[var(--ui-heading)]">{active}</b></p>
+        <p className="mt-2 text-[var(--ui-text-secondary)]">Drag the right edge to resize (below 180px it collapses), double-click it to reset. Hover the edge for the collapse toggle. Collapsed: hover icons for tooltips and flyout menus.</p>
+      </div>
     </div>
   );
 }
@@ -207,6 +225,27 @@ export const dashboardEntries: ComponentEntry[] = [
       ...diff({ variant: s(v, "variant"), indicator: s(v, "indicator") }, { variant: "light", indicator: "fill" }),
       collapsed: { expr: "collapsed" }, onCollapsedChange: { expr: "setCollapsed" }, title: "Sunline",
       footer: b(v, "footer") ? { expr: '<UserCard name="Ayesha Khan" email="ayesha@sunline.io" collapsed={collapsed} />' } : undefined, className: cls,
+    }),
+  },
+  {
+    id: "portal-sidebar", name: "Portal sidebar", category: "Dashboard",
+    description: "The sales portal sidebar: floating navy card, menu search, accordion sections, sub-menus with a guide line, smooth collapse to an icon rail with tooltips and flyouts, drag-to-resize edge (240–360px), edge toggle, saved width and a drawer mode for tablets and phones.",
+    typeName: "PortalSidebarProps", imports: ["PortalSidebar"], typeImports: ["PortalNavGroup"], sourceFile: "dashboard/PortalSidebar", bare: true, previewHeight: 640,
+    controls: [
+      { type: "select", name: "variant", options: ["navy", "midnight", "light", "brand", "aurora"], default: "navy" },
+      { type: "select", name: "activeStyle", label: "active style", options: ["text", "fill", "bar"], default: "text" },
+      { type: "boolean", name: "collapsed", default: false },
+      { type: "boolean", name: "floating", default: true },
+      { type: "boolean", name: "drawer", label: "drawer (mobile)", default: false },
+    ],
+    render: (v, cls) => <PortalSidebarDemo variant={s(v, "variant")} activeStyle={s(v, "activeStyle")} collapsed={b(v, "collapsed")} floating={b(v, "floating")} drawer={b(v, "drawer")} className={cls} />,
+    preamble: (_v, ts) => `const menu${ts ? ": PortalNavGroup[]" : ""} = ${toJs(portalNav)};\n\n// inside your component:\n// const [active, setActive] = useState("dashboard");\n// const [collapsed, setCollapsed] = useState(false);\n// const isTablet = useMediaQuery("(max-width: 1199px)"); // drawer below 1200px, like the portal`,
+    code: (v, cls) => el("PortalSidebar", {
+      groups: { expr: "menu" }, activeId: { expr: "active" }, onSelect: { expr: "(item) => setActive(item.id)" },
+      ...diff({ variant: s(v, "variant"), activeStyle: s(v, "activeStyle"), floating: b(v, "floating") }, { variant: "navy", activeStyle: "text", floating: true }),
+      collapsed: { expr: "collapsed" }, onCollapsedChange: { expr: "setCollapsed" },
+      ...(b(v, "drawer") ? { drawer: true, open: { expr: "menuOpen" }, onOpenChange: { expr: "setMenuOpen" } } : {}),
+      user: { expr: '{ name: "Ayesha Khan", email: "ayesha@sunhub.com" }' }, onLogout: { expr: "logout" }, storageKey: "app.sidebar", className: cls,
     }),
   },
   {

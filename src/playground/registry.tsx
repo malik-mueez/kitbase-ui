@@ -3,6 +3,8 @@ import { Alert, Avatar, Badge, Button, Card, Input, Switch, Tabs } from "../lib"
 import { diff, el } from "./codegen";
 import { dashboardEntries } from "./dashboardRegistry";
 import { kitEntries } from "./kitRegistry";
+import { pagesEntries } from "./pagesRegistry";
+import { fxEntries } from "./fxRegistry";
 
 export type Values = Record<string, string | boolean>;
 
@@ -14,7 +16,7 @@ export type Control =
 export interface ComponentEntry {
   id: string;
   name: string;
-  category: "Dashboard" | "Charts" | "Data" | "Filters" | "Loaders" | "Overlays" | "Actions" | "Forms" | "Display" | "Feedback" | "Navigation" | "Foundations" | "Layout";
+  category: "Dashboard" | "Charts" | "Data" | "Filters" | "Loaders" | "Overlays" | "Actions" | "Forms" | "Display" | "Feedback" | "Navigation" | "Foundations" | "Layout" | "Pages" | "Buttons FX" | "Toggles FX" | "Text FX" | "Cards FX" | "Backgrounds" | "Scroll FX" | "Auth FX" | "Sections" | "Landing";
   description: string;
   typeName: string;
   imports: string[];
@@ -229,7 +231,7 @@ const baseEntries: ComponentEntry[] = [
   },
 ];
 
-export const registry: ComponentEntry[] = [...kitEntries, ...baseEntries, ...dashboardEntries];
+export const registry: ComponentEntry[] = [...kitEntries, ...baseEntries, ...dashboardEntries, ...pagesEntries, ...fxEntries];
 
 export const defaultsFor = (entry: ComponentEntry): Values =>
   Object.fromEntries(entry.controls.map((c) => [c.name, c.default]));

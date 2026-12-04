@@ -16,18 +16,27 @@ const VIEWPORTS = [
   { id: "desktop", label: "Desktop", width: 0, icon: "M3 4h18a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Zm5 17h8m-4-4v4" },
 ] as const;
 
-const PRESETS = ["#0d9488", "#2563eb", "#7c3aed", "#ea580c", "#e11d48", "#18181b"];
-const CATEGORIES = ["Foundations", "Layout", "Actions", "Forms", "Data", "Display", "Feedback", "Overlays", "Loaders", "Navigation", "Filters", "Dashboard", "Charts"] as const;
+const PRESETS = ["#155dfc", "#fa8c15", "#003366", "#7c3aed", "#e11d48", "#18181b"];
+const TABS = [
+  { id: "components", label: "Components", cats: ["Foundations", "Layout", "Actions", "Forms", "Data", "Display", "Feedback", "Overlays", "Loaders", "Navigation", "Filters", "Dashboard", "Charts"] },
+  { id: "sections", label: "Sections", cats: ["Sections"] },
+  { id: "pages", label: "Pages", cats: ["Dashboards", "Pages"] },
+  { id: "unique", label: "Unique", cats: ["Buttons FX", "Toggles FX", "Text FX", "Cards FX", "Backgrounds", "Scroll FX", "Auth FX"] },
+  { id: "landing", label: "Landing", cats: ["Landing"] },
+] as const;
+const PAGE_IDS = ["dashboard-page", "dashboard-templates"];
+const catOf = (e: { id: string; category: string }) => (PAGE_IDS.includes(e.id) ? "Dashboards" : e.category);
+const tabOf = (e: { id: string; category: string }) => (TABS.find((t) => (t.cats as readonly string[]).includes(catOf(e))) ?? TABS[0]);
 
 const FONTS = [
-  { label: "Plus Jakarta Sans", value: '"Plus Jakarta Sans", ui-sans-serif, sans-serif' },
+  { label: "Poppins", value: '"Poppins", "Inter", ui-sans-serif, sans-serif' },
   { label: "Inter", value: '"Inter", ui-sans-serif, sans-serif' },
   { label: "System", value: "ui-sans-serif, system-ui, sans-serif" },
 ];
 
 const THEME_PRESETS = [
-  { name: "Brand", primary: "#0d9488", radius: 0.5, font: FONTS[0].value },
-  { name: "Ocean", primary: "#2563eb", radius: 0.375, font: FONTS[1].value },
+  { name: "Portal", primary: "#155dfc", radius: 0.375, font: FONTS[0].value },
+  { name: "Navy", primary: "#003366", radius: 0.375, font: FONTS[1].value },
   { name: "Sunset", primary: "#ea580c", radius: 0.75, font: FONTS[0].value },
   { name: "Mono", primary: "#18181b", radius: 0.25, font: FONTS[2].value },
 ];
@@ -79,13 +88,13 @@ export function App() {
   const [className, setClassName] = useState("");
   const [viewport, setViewport] = useState<(typeof VIEWPORTS)[number]["id"]>("desktop");
   const [codeTab, setCodeTab] = useState<CodeTab>("jsx");
-  const [primary, setPrimary] = useState(() => store("pg2:primary", "#0d9488"));
-  const [radius, setRadius] = useState(() => store("pg2:radius", 0.5));
-  const [font, setFont] = useState(() => store("pg2:font", FONTS[0].value));
+  const [primary, setPrimary] = useState(() => store("pg3:primary", "#155dfc"));
+  const [radius, setRadius] = useState(() => store("pg3:radius", 0.375));
+  const [font, setFont] = useState(() => store("pg3:font", FONTS[0].value));
   const [query, setQuery] = useState("");
 
   useEffect(() => { document.title = `${brand.name} — Style guide`; }, []);
-  useEffect(() => { save("pg2:primary", primary); save("pg2:radius", radius); save("pg2:font", font); }, [primary, radius, font]);
+  useEffect(() => { save("pg3:primary", primary); save("pg3:radius", radius); save("pg3:font", font); }, [primary, radius, font]);
 
   const select = (id: string) => {
     const next = registry.find((e) => e.id === id)!;
@@ -106,7 +115,9 @@ export function App() {
   const themeCss = `:root {\n  --ui-primary: ${primary};\n  --ui-primary-foreground: #ffffff;\n  --ui-radius: ${radius}rem;\n  --ui-font-display: ${font};\n}`;
 
   const vp = VIEWPORTS.find((v) => v.id === viewport)!;
-  const filtered = registry.filter((e) => e.name.toLowerCase().includes(query.toLowerCase()));
+  const tab = tabOf(entry);
+  const inTab = registry.filter((e) => tabOf(e).id === tab.id);
+  const filtered = inTab.filter((e) => e.name.toLowerCase().includes(query.toLowerCase()));
 
   return (
     <div className="flex h-full flex-col">
@@ -121,7 +132,19 @@ export function App() {
             <p className="hidden text-xs text-zinc-500 sm:block">{brand.tagline}</p>
           </div>
         </div>
-        <div className="flex items-center gap-2">
+        <nav aria-label="Sections" className="mx-4 flex min-w-0 flex-1 gap-1 overflow-x-auto">
+          {TABS.map((t) => {
+            const first = registry.find((e) => tabOf(e).id === t.id);
+            if (!first) return null;
+            return (
+              <button key={t.id} onClick={() => { select(first.id); setQuery(""); }} aria-current={t.id === tab.id ? "page" : undefined}
+                className={`shrink-0 rounded-full px-3.5 py-1.5 text-sm font-medium transition ${t.id === tab.id ? "bg-zinc-900 text-white dark:bg-white dark:text-zinc-900" : "text-zinc-600 hover:bg-zinc-100 dark:text-zinc-400 dark:hover:bg-zinc-800"}`}>
+                {t.label}{t.id === "unique" && <span className="ml-1.5 rounded-full bg-[#fa8c15] px-1.5 py-px text-[10px] font-bold text-white">NEW</span>}
+              </button>
+            );
+          })}
+        </nav>
+        <div className="flex shrink-0 items-center gap-2">
           <code className="hidden rounded-md bg-zinc-100 px-2 py-1 text-xs text-zinc-600 md:block dark:bg-zinc-800 dark:text-zinc-300">npm i {brand.packageName}</code>
           <ThemeToggle variant="segmented" mode={theme.mode} onChange={theme.setMode} />
         </div>
@@ -132,13 +155,13 @@ export function App() {
         <aside className="shrink-0 border-zinc-200 bg-white lg:w-60 lg:overflow-y-auto lg:border-r dark:border-zinc-800 dark:bg-zinc-900">
           <div className="p-3 lg:hidden">
             <select value={entry.id} onChange={(e) => select(e.target.value)} className={fieldClass}>
-              {registry.map((e) => <option key={e.id} value={e.id}>{e.name}</option>)}
+              {inTab.map((e) => <option key={e.id} value={e.id}>{e.name}</option>)}
             </select>
           </div>
           <div className="hidden p-3 lg:block">
-            <input placeholder="Search components…" value={query} onChange={(e) => setQuery(e.target.value)} className={fieldClass} />
-            {CATEGORIES.map((cat) => {
-              const items = filtered.filter((e) => e.category === cat);
+            <input placeholder={`Search ${tab.label.toLowerCase()}…`} value={query} onChange={(e) => setQuery(e.target.value)} className={fieldClass} />
+            {tab.cats.map((cat) => {
+              const items = filtered.filter((e) => catOf(e) === cat);
               if (!items.length) return null;
               return (
                 <div key={cat} className="mt-4">
@@ -264,7 +287,7 @@ export function App() {
             </div>
             <label className="block">
               <span className="flex justify-between font-mono text-xs text-zinc-600 dark:text-zinc-400"><span>--ui-radius</span><span>{radius}rem</span></span>
-              <input type="range" min={0} max={1.5} step={0.125} value={radius} onChange={(e) => setRadius(Number(e.target.value))} className="mt-1 w-full accent-teal-600" />
+              <input type="range" min={0} max={1.5} step={0.125} value={radius} onChange={(e) => setRadius(Number(e.target.value))} className="mt-1 w-full accent-[#155dfc]" />
             </label>
             <div className="mt-3 overflow-hidden rounded-lg border border-zinc-200 bg-zinc-50 dark:border-transparent dark:bg-zinc-950">
               <div className="flex items-center justify-between border-b border-zinc-200 px-2 py-1.5 dark:border-zinc-800">

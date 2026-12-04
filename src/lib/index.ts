@@ -20,6 +20,8 @@ export { Skeleton, LoadingRegion, TextSkeleton, StatSkeleton, TableSkeleton, Car
 export { Popover, DropdownMenu, Tooltip, Modal, Drawer, ToastProvider, useToast, useDismiss, type PopoverProps, type MenuItem, type DropdownMenuProps, type TooltipProps, type ModalProps, type DrawerProps, type ToastOptions, type ToastVariant, type ToastProviderProps } from "./dashboard/Overlays";
 export { Checkbox, RadioGroup, Textarea, NumberInput, Slider, Rating, FileDropzone, TagInput, PinInput, type CheckboxProps, type RadioGroupProps, type RadioOption, type TextareaProps, type NumberInputProps, type SliderProps, type RatingProps, type FileDropzoneProps, type TagInputProps, type PinInputProps } from "./dashboard/FormControls";
 export { DashboardPage, type DashboardPageProps, type DashboardOrder } from "./blocks/DashboardPage";
+export { AdminShell, DashboardTemplate, dashboardTemplates, type AdminShellProps, type AdminLayout, type DashboardTemplateProps, type DashboardTemplateName } from "./blocks/Dashboards";
+export { AuthPage, StatusPage, PricingPage, ProfilePage, InvoicePage, FaqPage, TeamPage, TimelinePage, type AuthPageProps, type AuthMode, type AuthLayout, type StatusPageProps, type StatusKind, type Plan, type PricingPageProps, type ProfilePageProps, type InvoicePageProps, type FaqPageProps, type TeamPageProps, type TimelinePageProps } from "./blocks/Pages";
 export { useTheme, applyTheme, ThemeToggle, type ThemeMode, type ThemeToggleProps } from "./dashboard/Theme";
 
 // Foundations
@@ -40,8 +42,23 @@ export { message } from "./components/message";
 
 // antd-style aliases, so code moving over from antd keeps familiar names
 export { Stepper as Steps } from "./dashboard/Navigation";
+export { PortalSidebar, type PortalSidebarProps, type PortalSidebarVariant, type PortalSidebarActive, type PortalNavGroup } from "./dashboard/PortalSidebar";
 export { EmptyState as Empty, Accordion as Collapse } from "./dashboard/Widgets";
 export { Spinner as Spin, ProgressBar as Progress } from "./dashboard/Loaders";
 export { DropdownMenu as Dropdown } from "./dashboard/Overlays";
 export { SegmentedControl as Segmented } from "./dashboard/Filters";
 export { NumberInput as InputNumber, FileDropzone as Upload } from "./dashboard/FormControls";
+
+// Unique: creative interactions and motion
+export { ScrollRoot, useScrollProgress, useScrollVar, useInView, usePointerVars } from "./fx/motion";
+export { FxButton, buttonEffects, type FxButtonProps, type ButtonEffect, type FxTone } from "./fx/Buttons";
+export { FxToggle, toggleEffects, type FxToggleProps, type ToggleEffect } from "./fx/Toggles";
+export { FxText, CountUp, textEffects, type FxTextProps, type TextEffect } from "./fx/Text";
+export { FxCard, FxBackground, cardEffects, backgroundVariants, type FxCardProps, type FxBackgroundProps, type CardEffect, type BackgroundVariant } from "./fx/Cards";
+export { Reveal, Parallax, Marquee, ScrollProgressBar, ScrollTextReveal, HorizontalScroll, StickyStack, ZoomReveal, revealEffects, type RevealProps, type RevealEffect } from "./fx/Scroll";
+export { AuthShowcase, FxShowcaseGrid, type AuthShowcaseProps, type AuthDesign, type AuthPalette } from "./fx/AuthCards";
+
+// Landing pages
+export { LandingTheme, LandingNav, LandingHero, LogoCloud, StatementSection, FeatureBento, StickyFeatures, HorizontalShowcase, StackedCards, StatsBand, TestimonialWall, CtaReveal, LandingFooter, type LandingThemeName, type HeroVariant, type LandingNavProps, type LandingHeroProps, type LogoCloudProps, type StatementSectionProps, type FeatureBentoProps, type StickyFeaturesProps, type HorizontalShowcaseProps, type StackedCardsProps, type StatsBandProps, type TestimonialWallProps, type CtaRevealProps, type LandingFooterProps } from "./landing/Sections";
+export { LandingPage, landingKinds, PortfolioHero, ProjectGrid, ServicesList, ProductGrid, MarketHero, CategoryGrid, ListingGrid, type LandingPageProps, type LandingKind, type ProjectGridProps, type ServicesListProps, type ProductGridProps, type MarketHeroProps, type CategoryGridProps, type ListingGridProps, type PortfolioHeroProps } from "./landing/Kinds";
+export { ThemeCustomizer, adminPresets, defaultAdminSettings, type ThemeCustomizerProps, type AdminSettings, type AdminPreset, type AdminPresetName } from "./blocks/Customizer";

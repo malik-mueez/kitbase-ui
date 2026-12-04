@@ -1,4 +1,4 @@
-import type { ActivityItem, DashboardOrder, DonutDatum, NavGroup, ProgressListItem, QuickAction, StatCardProps, StatusTab } from "../lib";
+import type { ActivityItem, DashboardOrder, DonutDatum, NavGroup, PortalNavGroup, ProgressListItem, QuickAction, StatCardProps, StatusTab } from "../lib";
 
 export const nav: NavGroup[] = [
   {
@@ -28,6 +28,44 @@ export const nav: NavGroup[] = [
     label: "Workspace",
     items: [
       { id: "messages", label: "Messages", icon: "message", badge: 4 },
+      { id: "settings", label: "Settings", icon: "settings" },
+    ],
+  },
+];
+
+/** Same shape as the sales portal menu: a standalone Dashboard, then collapsible sections */
+export const portalNav: PortalNavGroup[] = [
+  { items: [{ id: "dashboard", label: "Dashboard", icon: "home" }] },
+  {
+    label: "Listings", icon: "layers",
+    items: [
+      { id: "private-listings", label: "Private listings", icon: "shield", children: [{ id: "private-all", label: "All listings" }, { id: "private-create", label: "Create listing" }, { id: "private-drafts", label: "Drafts", badge: 3 }] },
+      { id: "public-listings", label: "Public listings", icon: "globe", children: [{ id: "public-all", label: "All listings" }, { id: "public-create", label: "Create listing" }] },
+      { id: "inventory", label: "Inventory calculator", icon: "grid" },
+    ],
+  },
+  {
+    label: "Sales", icon: "briefcase",
+    items: [
+      { id: "deals", label: "Active deals", icon: "briefcase", badge: 8 },
+      { id: "offers", label: "Offers", icon: "tag", children: [{ id: "offers-received", label: "Received" }, { id: "offers-sent", label: "Sent" }] },
+      { id: "quotes", label: "Quotations", icon: "file" },
+      { id: "chat", label: "Deals chat", icon: "message", badge: 4 },
+    ],
+  },
+  {
+    label: "Payments", icon: "wallet",
+    items: [
+      { id: "invoices", label: "Invoices", icon: "receipt", children: [{ id: "invoices-all", label: "All invoices" }, { id: "invoices-create", label: "Create new invoice" }] },
+      { id: "request-payment", label: "Request payment", icon: "send" },
+      { id: "record-payment", label: "Record payment", icon: "card" },
+    ],
+  },
+  {
+    label: "Company", icon: "settings",
+    items: [
+      { id: "account", label: "Account", icon: "user" },
+      { id: "integrations", label: "Integrations", icon: "link" },
       { id: "settings", label: "Settings", icon: "settings" },
     ],
   },
