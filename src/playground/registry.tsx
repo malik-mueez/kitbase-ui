@@ -5,6 +5,7 @@ import { dashboardEntries } from "./dashboardRegistry";
 import { kitEntries } from "./kitRegistry";
 import { pagesEntries } from "./pagesRegistry";
 import { appsEntries } from "./appsRegistry";
+import { antdEntries } from "./antdRegistry";
 import { fxEntries } from "./fxRegistry";
 
 export type Values = Record<string, string | boolean>;
@@ -17,7 +18,7 @@ export type Control =
 export interface ComponentEntry {
   id: string;
   name: string;
-  category: "Dashboard" | "Charts" | "Data" | "Filters" | "Loaders" | "Overlays" | "Actions" | "Forms" | "Display" | "Feedback" | "Navigation" | "Foundations" | "Layout" | "Pages" | "Buttons FX" | "Toggles FX" | "Text FX" | "Cards FX" | "Backgrounds" | "Scroll FX" | "Auth FX" | "Sections" | "Landing" | "Apps" | "Advanced" | "Customizer";
+  category: "Dashboard" | "Charts" | "Data" | "Filters" | "Loaders" | "Overlays" | "Actions" | "Forms" | "Display" | "Feedback" | "Navigation" | "Foundations" | "Layout" | "Pages" | "Buttons FX" | "Toggles FX" | "Text FX" | "Cards FX" | "Backgrounds" | "Scroll FX" | "Auth FX" | "Sections" | "Landing" | "Apps" | "Advanced" | "Customizer" | "AI";
   description: string;
   typeName: string;
   imports: string[];
@@ -232,7 +233,7 @@ const baseEntries: ComponentEntry[] = [
   },
 ];
 
-export const registry: ComponentEntry[] = [...kitEntries, ...baseEntries, ...dashboardEntries, ...pagesEntries, ...fxEntries, ...appsEntries];
+export const registry: ComponentEntry[] = [...kitEntries, ...baseEntries, ...dashboardEntries, ...pagesEntries, ...fxEntries, ...appsEntries, ...antdEntries];
 
 export const defaultsFor = (entry: ComponentEntry): Values =>
   Object.fromEntries(entry.controls.map((c) => [c.name, c.default]));

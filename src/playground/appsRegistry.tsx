@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import {
-  adminPresets, AdminShell, CalendarApp, ChatApp, CommandPalette, CookieBanner, defaultAdminSettings, EmailApp, FileManager, InvoiceBuilder, KanbanApp, Lightbox,
-  MegaMenu, NotificationsCenter, RichTextEditor, SettingsPage, ThemeCustomizer, Tour, type AdminSettings, type CommandItem, type MegaMenuItem,
+  adminPresets, AdminShell, AiChat, DataGrid, PromptInput, StatusTag, CalendarApp, ChatApp, CommandPalette, CookieBanner, defaultAdminSettings, EmailApp, FileManager, InvoiceBuilder, KanbanApp, Lightbox,
+  MegaMenu, NotificationsCenter, RichTextEditor, SettingsPage, ThemeCustomizer, Tour, type AdminSettings, type CommandItem, type GridColumn, type MegaMenuItem,
 } from "../lib";
 import { diff, el } from "./codegen";
 import type { ComponentEntry, Values } from "./registry";
@@ -87,7 +87,50 @@ function CustomizerDemo({ preset }: { preset: string }) {
   );
 }
 
+/* ── Data grid sample: 10,000 rows ── */
+type Deal = { id: number; company: string; owner: string; region: string; stage: string; amount: number; units: number };
+const OWNERS = ["Malik Mueez", "Daniel Ortiz", "Mei Lin", "Omar Farooq", "Leo Brandt"];
+const STAGES = ["Lead", "Quoted", "Negotiation", "Won", "Lost"];
+const STAGE_TONE = { Lead: "neutral", Quoted: "info", Negotiation: "warning", Won: "success", Lost: "danger" } as const;
+const deals: Deal[] = Array.from({ length: 10000 }, (_, i) => ({
+  id: i + 1, company: `${["Helio", "Brightline", "Nova", "Sunpeak", "Volt", "GreenGrid"][i % 6]} ${["Energy", "Traders", "Solar", "Power"][i % 4]} #${1000 + i}`,
+  owner: OWNERS[(i * 7) % 5], region: ["North", "South", "East", "West", "Central"][(i * 3) % 5], stage: STAGES[(i * 11) % 5], amount: 500 + ((i * 7919) % 49500), units: 10 + ((i * 131) % 990),
+}));
+const dealCols: GridColumn<Deal>[] = [
+  { key: "company", title: "Company", width: 220, pinned: true, editable: true },
+  { key: "owner", title: "Owner", width: 150 },
+  { key: "region", title: "Region", width: 120 },
+  { key: "stage", title: "Stage", width: 140, render: (v) => <StatusTag tone={STAGE_TONE[v as keyof typeof STAGE_TONE]}>{String(v)}</StatusTag> },
+  { key: "units", title: "Units", width: 110, align: "right", type: "number", editable: true },
+  { key: "amount", title: "Amount", width: 130, align: "right", type: "number", editable: true, render: (v) => `$${Number(v).toLocaleString()}` },
+];
+
 export const appsEntries: ComponentEntry[] = [
+  {
+    id: "data-grid", name: "Data grid", category: "Data",
+    description: "10,000 rows, rendering only what's visible. Sort, search, group with collapsible groups, drag headers to reorder, drag edges to resize, pin columns, double-click to edit, select rows, bulk delete and export to CSV.",
+    typeName: "DataGridProps", imports: ["DataGrid"], sourceFile: "components/DataGrid", bare: true, previewHeight: 640,
+    controls: [{ type: "select", name: "density", options: ["compact", "default", "comfortable"], default: "default" }, { type: "select", name: "groupBy", label: "group by", options: ["none", "stage", "owner", "region"], default: "none" }, { type: "boolean", name: "striped", default: false }],
+    render: (v) => <div className="p-4"><DataGrid key={s(v, "groupBy") + s(v, "density")} rows={deals} columns={dealCols} density={s(v, "density") as never} groupBy={s(v, "groupBy") === "none" ? undefined : (s(v, "groupBy") as never)} striped={Boolean(v.striped)} height={460} exportName="deals" /></div>,
+    code: (v) => el("DataGrid", { rows: { expr: "deals" }, columns: { expr: "columns" }, ...diff({ density: s(v, "density") }, { density: "default" }), groupBy: s(v, "groupBy") === "none" ? undefined : s(v, "groupBy"), striped: Boolean(v.striped) || undefined, onRowsChange: { expr: "(rows) => save(rows)" } }),
+  },
+  {
+    id: "ai-chat", name: "AI chat", category: "AI",
+    description: "A complete assistant screen: suggestions, streaming Markdown (code blocks with copy, lists, quotes), tool-call cards, thinking steps, stop and regenerate, file attachments, a model picker and chat history. Pass onAsk to connect your own model.",
+    typeName: "AiChatProps", imports: ["AiChat"], sourceFile: "blocks/AiChat", bare: true, previewHeight: 760,
+    controls: [{ type: "select", name: "variant", label: "messages", options: ["bubbles", "flat"], default: "bubbles" }, { type: "select", name: "inputVariant", label: "input", options: ["card", "pill"], default: "card" }, { type: "select", name: "thinking", options: ["steps", "dots", "shimmer"], default: "steps" }, { type: "boolean", name: "sidebar", default: true }],
+    render: (v) => <AiChat variant={s(v, "variant") as never} inputVariant={s(v, "inputVariant") as never} thinking={s(v, "thinking") as never} sidebar={Boolean(v.sidebar)} />,
+    code: (v) => el("AiChat", { ...diff({ variant: s(v, "variant"), inputVariant: s(v, "inputVariant"), thinking: s(v, "thinking") }, { variant: "bubbles", inputVariant: "card", thinking: "steps" }), sidebar: v.sidebar ? undefined : false, onAsk: { expr: 'async (prompt, history) => (await fetch("/api/chat", { method: "POST", body: JSON.stringify({ history }) })).text()' } }),
+  },
+  {
+    id: "prompt-input", name: "Prompt input", category: "AI",
+    description: "Auto-growing prompt box: Enter to send, Shift+Enter for a new line, file chips, model picker, and a send button that becomes stop while busy.",
+    typeName: "PromptInputProps", imports: ["PromptInput"], sourceFile: "blocks/AiChat", previewHeight: 320,
+    controls: [{ type: "select", name: "variant", options: ["card", "pill"], default: "card" }, { type: "boolean", name: "busy", default: false }],
+    render: (v) => <div className="w-full max-w-2xl"><PromptInput onSend={() => {}} busy={Boolean(v.busy)} variant={s(v, "variant") as never} models={["Claude Opus 5.5", "Claude Sonnet 5.5"]} model="Claude Opus 5.5" /></div>,
+    code: (v) => el("PromptInput", { onSend: { expr: "(text, files) => send(text, files)" }, ...diff({ variant: s(v, "variant") }, { variant: "card" }), busy: Boolean(v.busy) || undefined }),
+  },
+
   {
     id: "theme-customizer", name: "Theme customizer", category: "Customizer",
     description: "The customizer on its own: a right-side drawer with wireframe previews for layout (vertical, horizontal, two column, semi box, icon rail), 11 theme presets, light / dark scheme, fluid / boxed width, topbar colour, sidebar size and the sidebar user card. Controlled with value / onChange, so it works with any AdminShell.",

@@ -9,13 +9,15 @@ npx kitebase add Apps   # or copy the source into your project
 
 | Tab | What's in it |
 |---|---|
-| **Components** | 100+ primitives, charts, tables, forms, overlays, plus **Advanced**: CommandPalette, Lightbox, Tour, CookieBanner, RichTextEditor, MegaMenu |
+| **Components** | 100+ primitives, charts, tables, forms, overlays, plus **Advanced**: DataGrid, CommandPalette, Lightbox, Tour, CookieBanner, RichTextEditor, MegaMenu |
 | **Sections** | Landing building blocks: heroes, bento, sticky features, marquee, stats, testimonials, CTA, footer, products, listings |
 | **Dashboards** | Six templates and a standalone Theme customizer |
-| **Apps** | Calendar, Chat, Kanban, Email, File manager, Settings, Notifications, Invoice builder |
+| **Apps & AI** | AI chat, prompt input, Calendar, Chat, Kanban, Email, File manager, Settings, Notifications, Invoice builder |
 | **Pages** | Auth, error and status, pricing, profile, invoice, FAQ, team, timeline |
 | **Unique** | Button, toggle, text, card, background, scroll and auth FX |
 | **Landing** | SaaS, Portfolio, Agency, Ecommerce, Marketplace, Dashboard product |
+
+**Next.js starter:** `templates/nextjs` is a ready App Router app (login, dashboard, 10k-row grid, Claude assistant). See its README.
 
 See [CHANGELOG.md](CHANGELOG.md) and [LICENSE.md](LICENSE.md) (Free core + Pro / Extended).
 

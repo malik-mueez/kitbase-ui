@@ -17,7 +17,8 @@ export default defineConfig({
     },
     rollupOptions: {
       external: ["react", "react-dom", "react-dom/client", "react/jsx-runtime", "clsx", "tailwind-merge"],
-      output: { assetFileNames: "styles.css" },
+      // Next.js App Router: every component uses hooks, so mark the bundle as client code
+      output: { assetFileNames: "styles.css", banner: "\"use client\";" },
     },
   },
 });

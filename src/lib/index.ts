@@ -68,3 +68,13 @@ export { CalendarApp, ChatApp, KanbanApp, EmailApp, FileManager, SettingsPage, N
 
 // Advanced components
 export { CommandPalette, Lightbox, Tour, CookieBanner, RichTextEditor, MegaMenu, type CommandPaletteProps, type CommandItem, type LightboxProps, type LightboxImage, type TourProps, type TourStep, type CookieBannerProps, type RichTextEditorProps, type MegaMenuProps, type MegaMenuItem, type MegaMenuLink } from "./components/Advanced";
+
+// Data grid
+export { DataGrid, type DataGridProps, type GridColumn } from "./components/DataGrid";
+
+// AI chat kit
+export { AiChat, ChatBubble, PromptInput, Markdown, StreamingText, ThinkingIndicator, ToolCallCard, type AiChatProps, type AiMessage, type PromptInputProps } from "./blocks/AiChat";
+
+// antd parity: data entry, display and navigation
+export { AutoComplete, Cascader, ColorPicker, Mentions, Transfer, Tree, TreeSelect, type AutoCompleteProps, type CascaderOption, type CascaderProps, type ColorPickerProps, type MentionsProps, type TransferItem, type TransferProps, type TreeNode, type TreeProps, type TreeSelectProps } from "./components/DataEntry";
+export { Calendar, Carousel, QRCode, encodeQR, Statistic, Countdown, Timeline, Watermark, Masonry, Splitter, Anchor, Menu, FloatButton, Affix, notification, Layout, type CalendarProps, type CarouselProps, type QRCodeProps, type StatisticProps, type CountdownProps, type TimelineItem, type TimelineProps, type WatermarkProps, type MasonryProps, type SplitterProps, type AnchorItem, type AnchorProps, type MenuNode, type MenuProps, type FloatButtonProps, type FloatButtonGroupProps, type AffixProps, type NotificationArgs, type SiderProps } from "./components/Display";

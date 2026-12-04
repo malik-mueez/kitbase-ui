@@ -1,11 +1,13 @@
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import { brand } from "../../brand.config";
-import { ThemeToggle, useTheme } from "../lib";
+import { useTheme } from "../lib";
 import { defaultsFor, registry, type Values } from "./registry";
 import { wrapJsx, wrapTsx } from "./codegen";
 import { PreviewFrame } from "./components/PreviewFrame";
 import { Overview } from "./components/Overview";
+import { SiteHeader, TAB_UR, UI_TEXT, type Lang } from "./components/SiteHeader";
 import { CodeBlock, CopyButton } from "./components/CodeBlock";
+import { compileLive, LiveBoundary, LiveEditor } from "./components/LiveEditor";
 import { Controls, fieldClass } from "./components/Controls";
 
 const sources = import.meta.glob(["../lib/components/*.tsx", "../lib/blocks/*.tsx", "../lib/dashboard/*.tsx", "../lib/fx/*.tsx", "../lib/landing/*.tsx"], { query: "?raw", import: "default", eager: true }) as Record<string, string>;
@@ -22,7 +24,7 @@ const TABS = [
   { id: "components", label: "Components", cats: ["Foundations", "Layout", "Actions", "Forms", "Data", "Display", "Feedback", "Overlays", "Loaders", "Navigation", "Filters", "Dashboard", "Charts", "Advanced"] },
   { id: "sections", label: "Sections", cats: ["Sections"] },
   { id: "dashboards", label: "Dashboards", cats: ["Dashboards", "Customizer"] },
-  { id: "apps", label: "Apps", cats: ["Apps"] },
+  { id: "apps", label: "Apps & AI", cats: ["AI", "Apps"] },
   { id: "pages", label: "Pages", cats: ["Pages"] },
   { id: "unique", label: "Unique", cats: ["Buttons FX", "Toggles FX", "Text FX", "Cards FX", "Backgrounds", "Scroll FX", "Auth FX"] },
   { id: "landing", label: "Landing", cats: ["Landing"] },
@@ -43,7 +45,7 @@ const THEME_PRESETS = [
   { name: "Sunset", primary: "#ea580c", radius: 0.75, font: FONTS[0].value },
   { name: "Mono", primary: "#18181b", radius: 0.25, font: FONTS[2].value },
 ];
-type CodeTab = "jsx" | "tsx" | "source";
+type CodeTab = "jsx" | "tsx" | "source" | "live";
 
 /** A file's source followed by the local files it imports (recursively), so copy-paste works on its own. */
 function withDeps(file: string) {
@@ -98,6 +100,13 @@ export function App() {
   const [font, setFont] = useState(() => store("pg3:font", FONTS[0].value));
   const [query, setQuery] = useState("");
   const [rtl, setRtl] = useState(false);
+  const [lang, setLangState] = useState<Lang>(() => store("pg3:lang", "en"));
+  const setLang = (l: Lang) => { setLangState(l); save("pg3:lang", l); };
+  // Live editor: the edited code, what was last run, and runtime errors
+  const [live, setLive] = useState<string | null>(null);
+  const [ran, setRan] = useState("");
+  const [autoRun, setAutoRun] = useState(true);
+  const [liveErr, setLiveErr] = useState("");
 
   useEffect(() => { document.title = `${brand.name} — Style guide`; }, []);
   useEffect(() => { save("pg3:primary", primary); save("pg3:radius", radius); save("pg3:font", font); }, [primary, radius, font]);
@@ -115,47 +124,32 @@ export function App() {
 
   const body = entry.code(values, className.trim());
   const code: Record<CodeTab, string> = {
+    live: "",
     jsx: wrapJsx(brand.packageName, entry.imports, body, entry.preamble?.(values, false)),
     tsx: wrapTsx(brand.packageName, entry.imports, entry.typeName, body, entry.preamble?.(values, true), entry.typeImports),
     source: (sources[`../lib/${entry.sourceFile}.tsx`] ?? "") + "\n// ── utils/cn.ts ──\n" + cnSource,
   };
+  code.live = live ?? code.jsx;
+  useEffect(() => { setLive(null); setRan(""); setLiveErr(""); }, [entry.id]);
+  useEffect(() => {
+    if (codeTab !== "live" || !autoRun) return;
+    const t = setTimeout(() => setRan(code.live), 350);
+    return () => clearTimeout(t);
+  }, [codeTab, autoRun, code.live]);
+  const compiled = useMemo(() => (codeTab === "live" && ran ? compileLive(ran, brand.packageName) : null), [codeTab, ran]);
+  const LiveComp = compiled?.Comp;
   const themeCss = `:root {\n  --ui-primary: ${primary};\n  --ui-primary-foreground: #ffffff;\n  --ui-radius: ${radius}rem;\n  --ui-font-display: ${font};\n}`;
 
   const vp = VIEWPORTS.find((v) => v.id === viewport)!;
   const tab = (overview && TABS.find((t) => t.id === overview)) || tabOf(entry);
+  const tabLabel = lang === "ur" ? TAB_UR[tab.id] ?? tab.label : tab.label;
   const inTab = registry.filter((e) => tabOf(e).id === tab.id);
   const filtered = inTab.filter((e) => e.name.toLowerCase().includes(query.toLowerCase()));
 
   return (
     <div className="flex h-full flex-col">
-      {/* Top bar */}
-      <header className="flex h-14 shrink-0 items-center justify-between border-b border-zinc-200 bg-white px-4 dark:border-zinc-800 dark:bg-zinc-900">
-        <div className="flex items-center gap-2.5">
-          <div className="flex size-8 items-center justify-center rounded-lg text-sm font-bold text-white" style={{ background: primary }}>
-            {brand.name.replace(/[^A-Za-z0-9]/g, "").slice(0, 2).toUpperCase()}
-          </div>
-          <div className="leading-tight">
-            <p className="font-semibold">{brand.name}</p>
-            <p className="hidden text-xs text-zinc-500 sm:block">{brand.tagline}</p>
-          </div>
-        </div>
-        <nav aria-label="Sections" className="mx-4 flex min-w-0 flex-1 gap-1 overflow-x-auto">
-          {TABS.map((t) => {
-            const first = registry.find((e) => tabOf(e).id === t.id);
-            if (!first) return null;
-            return (
-              <button key={t.id} onClick={() => { setOverview(t.id); setQuery(""); history.replaceState(null, "", `#overview-${t.id}`); }} aria-current={t.id === tab.id ? "page" : undefined}
-                className={`shrink-0 rounded-full px-3.5 py-1.5 text-sm font-medium transition ${t.id === tab.id ? "bg-zinc-900 text-white dark:bg-white dark:text-zinc-900" : "text-zinc-600 hover:bg-zinc-100 dark:text-zinc-400 dark:hover:bg-zinc-800"}`}>
-                {t.label}{(t.id === "unique" || t.id === "apps") && <span className="ml-1.5 rounded-full bg-[#fa8c15] px-1.5 py-px text-[10px] font-bold text-white">NEW</span>}
-              </button>
-            );
-          })}
-        </nav>
-        <div className="flex shrink-0 items-center gap-2">
-          <code className="hidden rounded-md bg-zinc-100 px-2 py-1 text-xs text-zinc-600 md:block dark:bg-zinc-800 dark:text-zinc-300">npm i {brand.packageName}</code>
-          <ThemeToggle variant="segmented" mode={theme.mode} onChange={theme.setMode} />
-        </div>
-      </header>
+      <SiteHeader tabs={TABS} activeTab={tab.id} entries={registry} tabOf={tabOf} onOpen={select} accent={primary} mode={theme.mode} onMode={theme.setMode} rtl={rtl} onRtl={setRtl} lang={lang} onLang={setLang}
+        onTab={(id) => { setOverview(id); setQuery(""); history.replaceState(null, "", `#overview-${id}`); }} />
 
       <div className="flex min-h-0 flex-1 flex-col lg:flex-row">
         {/* Sidebar */}
@@ -168,7 +162,7 @@ export function App() {
           <div className="hidden p-3 lg:block">
             <button onClick={() => { setOverview(tab.id); history.replaceState(null, "", `#overview-${tab.id}`); }}
               className={`mb-2 block w-full rounded-md px-2 py-1.5 text-left text-sm font-medium transition ${overview ? "text-white" : "text-zinc-600 hover:bg-zinc-50 dark:text-zinc-400 dark:hover:bg-zinc-800/50"}`} style={overview ? { background: primary } : undefined}>
-              {tab.label} overview
+              {lang === "ur" ? `${tabLabel} ${UI_TEXT.ur.overview}` : `${tab.label} overview`}
             </button>
             <input placeholder={`Search ${tab.label.toLowerCase()}…`} value={query} onChange={(e) => setQuery(e.target.value)} className={fieldClass} />
             {tab.cats.map((cat) => {
@@ -224,7 +218,7 @@ export function App() {
               <div className="overflow-x-auto bg-[radial-gradient(circle,_rgb(0_0_0/0.06)_1px,_transparent_1px)] bg-[size:16px_16px] p-3 dark:bg-[radial-gradient(circle,_rgb(255_255_255/0.06)_1px,_transparent_1px)]">
                 <div className="mx-auto overflow-hidden rounded-lg border border-zinc-200 shadow-sm transition-[max-width] duration-300 dark:border-zinc-800"
                   style={{ maxWidth: vp.width || "100%", minWidth: vp.width || undefined }}>
-                  <PreviewFrame key={entry.bare ? "bare" : "center"} refreshKey={entry.id} bare={entry.bare} dark={previewDark} dir={rtl ? "rtl" : "ltr"} vars={vars} height={entry.previewHeight ?? 340}>{entry.render(values, className.trim())}</PreviewFrame>
+                  <PreviewFrame key={entry.bare ? "bare" : "center"} refreshKey={entry.id} bare={entry.bare} dark={previewDark} dir={rtl ? "rtl" : "ltr"} vars={vars} height={entry.previewHeight ?? 340}>{LiveComp ? <LiveBoundary key={ran} onError={setLiveErr}><LiveComp /></LiveBoundary> : entry.render(values, className.trim())}</PreviewFrame>
                 </div>
               </div>
             </section>
@@ -233,15 +227,17 @@ export function App() {
             <section className="overflow-hidden rounded-xl border border-zinc-200 bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-950">
               <div className="flex items-center justify-between border-b border-zinc-200 px-3 py-2 dark:border-zinc-800">
                 <div className="flex gap-1">
-                  {(["jsx", "tsx", "source"] as CodeTab[]).map((t) => (
+                  {(["live", "jsx", "tsx", "source"] as CodeTab[]).map((t) => (
                     <button key={t} onClick={() => setCodeTab(t)} className={`rounded-md px-2.5 py-1 text-xs font-medium transition ${codeTab === t ? "bg-white text-zinc-900 shadow-sm dark:bg-zinc-800 dark:text-white dark:shadow-none" : "text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-200"}`}>
-                      {t === "source" ? "Component source" : `Example.${t}`}
+                      {t === "source" ? "Component source" : t === "live" ? "▶ Live editor" : `Example.${t}`}
                     </button>
                   ))}
                 </div>
-                <CopyButton text={code[codeTab]} label={`Copy ${codeTab === "source" ? "source" : codeTab.toUpperCase()}`} />
+                <CopyButton text={code[codeTab]} label={`Copy ${codeTab === "source" ? "source" : codeTab === "live" ? "code" : codeTab.toUpperCase()}`} />
               </div>
-              <CodeBlock code={code[codeTab]} />
+              {codeTab === "live"
+                ? <LiveEditor value={code.live} onChange={(v) => { setLive(v); setLiveErr(""); }} onReset={() => { setLive(null); setRan(code.jsx); setLiveErr(""); }} error={compiled?.error ?? liveErr} auto={autoRun} onAuto={setAutoRun} onRun={() => { setRan(code.live); setLiveErr(""); }} />
+                : <CodeBlock code={code[codeTab]} />}
             </section>
           </div>}
         </main>

@@ -1,3 +1,4 @@
+import { completeExample } from "./samples";
 export type AttrValue = string | number | boolean | undefined | { expr: string };
 
 /** Render a JSX element string, omitting false/undefined/empty props. */
@@ -31,29 +32,40 @@ export function diff(values: Record<string, AttrValue>, defaults: Record<string,
   return out;
 }
 
-export function wrapJsx(pkg: string, imports: string[], body: string, preamble = "") {
-  return `import { ${imports.join(", ")} } from "${pkg}";
-${preamble ? "\n" + preamble + "\n" : ""}
-export default function Example() {
-  return (
+/** JSX needs one root: wrap siblings or a bare {expression} in a fragment */
+function oneRoot(body: string) {
+  const roots = body.split("\n").filter((l) => /^<[^/]/.test(l) || l.startsWith("{")).length;
+  return roots > 1 || body.startsWith("{") ? `<>\n${indent(body, 2)}\n</>` : body;
+}
+
+/** `import { useState } from "react"` when the example uses React hooks */
+function reactImport(code: string) {
+  const hooks = ["useState", "useEffect", "useRef", "useMemo", "useCallback"].filter((h) => new RegExp(`\\b${h}\\(`).test(code));
+  return hooks.length ? `import { ${hooks.join(", ")} } from "react";\n` : "";
+}
+
+/** Complete the example (state, sample data, missing imports) and wrap it in a component */
+function wrap(pkg: string, signature: string, rawImports: string[], typeList: string, body: string, preamble: string) {
+  const { imports, moduleCode, componentCode } = completeExample(rawImports, body, preamble);
+  return `${reactImport(moduleCode + componentCode + body)}import { ${imports.join(", ")}${typeList} } from "${pkg}";
+${moduleCode ? "\n" + moduleCode + "\n" : ""}
+export default function ${signature} {
+${componentCode ? indent(componentCode, 2) + "\n\n" : ""}  return (
 ${indent(body, 4)}
   );
 }
 `;
 }
 
-export function wrapTsx(pkg: string, imports: string[], typeName: string, body: string, preamble = "", typeImports: string[] = []) {
-  // Spread typed overrides onto the root element so the example is reusable
-  const typedBody = addSpread(body);
-  const types = [typeName, ...typeImports].map((t) => `type ${t}`).join(", ");
-  return `import { ${imports.join(", ")}, ${types} } from "${pkg}";
-${preamble ? "\n" + preamble + "\n" : ""}
-export default function Example(props: Partial<${typeName}>) {
-  return (
-${indent(typedBody, 4)}
-  );
+export function wrapJsx(pkg: string, imports: string[], body: string, preamble = "") {
+  return wrap(pkg, "Example()", imports, "", oneRoot(body), preamble);
 }
-`;
+
+export function wrapTsx(pkg: string, imports: string[], typeName: string, body: string, preamble = "", typeImports: string[] = []) {
+  // Spread typed overrides onto the root element so the example is reusable (not onto a fragment)
+  const root = oneRoot(body);
+  const types = [typeName, ...typeImports].map((t) => `, type ${t}`).join("");
+  return wrap(pkg, `Example(props: Partial<${typeName}>)`, imports, types, root.startsWith("<>") ? root : addSpread(root), preamble);
 }
 
 /** Insert `{...props}` as the last attribute of the root element's opening tag. */
