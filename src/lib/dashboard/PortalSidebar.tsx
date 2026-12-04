@@ -99,7 +99,7 @@ function locate(groups: PortalNavGroup[], id?: string) {
 export function PortalSidebar({
   groups, activeId, onSelect, variant = "navy", activeStyle = "text", collapsed, defaultCollapsed = false, onCollapsedChange,
   defaultWidth = 280, minWidth = 240, maxWidth = 360, resizable = true, floating = true, searchable = true, accordion = true,
-  logo, logoMark, title = "Sales Portal", subtitle, headerExtra, user, onUserClick, onLogout, footer,
+  logo, logoMark, title = "Kitebase", subtitle, headerExtra, user, onUserClick, onLogout, footer,
   drawer = false, open = false, onOpenChange, storageKey, className,
 }: PortalSidebarProps) {
   const clamp = useCallback((w: number) => Math.round(Math.min(maxWidth, Math.max(minWidth, w))), [minWidth, maxWidth]);

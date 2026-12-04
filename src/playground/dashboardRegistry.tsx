@@ -22,8 +22,8 @@ function SidebarDemo({ variant, collapsed, indicator, footer, className }: { var
   const [c, setC] = useState(collapsed);
   return (
     <div className={cx("flex h-[600px]", variant === "glass" && "bg-linear-to-br from-indigo-200 via-sky-100 to-pink-200 dark:from-indigo-950 dark:via-zinc-900 dark:to-pink-950")}>
-      <Sidebar key={String(collapsed)} groups={nav} activeId={active} onSelect={(i) => setActive(i.id)} variant={variant as never} collapsed={c} onCollapsedChange={setC} indicator={indicator as never} title="Sunline" className={cx(variant === "floating" && "h-[calc(100%-1.5rem)]", className)}
-        footer={footer ? <UserCard name="Ayesha Khan" email="ayesha@sunline.io" collapsed={c} menu={[{ label: "Profile", icon: "user" }, { type: "divider" }, { label: "Log out", icon: "logout", danger: true }]} /> : undefined} />
+      <Sidebar key={String(collapsed)} groups={nav} activeId={active} onSelect={(i) => setActive(i.id)} variant={variant as never} collapsed={c} onCollapsedChange={setC} indicator={indicator as never} title="Kitebase" className={cx(variant === "floating" && "h-[calc(100%-1.5rem)]", className)}
+        footer={footer ? <UserCard name="Malik Mueez" email="mueez@kitebase.io" collapsed={c} menu={[{ label: "Profile", icon: "user" }, { type: "divider" }, { label: "Log out", icon: "logout", danger: true }]} /> : undefined} />
       <div className="flex-1 p-8 text-sm text-zinc-500">Active: <b className="text-zinc-900 dark:text-white">{active}</b></div>
     </div>
   );
@@ -36,8 +36,8 @@ function PortalSidebarDemo({ variant, activeStyle, collapsed, floating, drawer, 
   return (
     <div className="flex h-[640px] bg-[var(--ui-bg-layout)]">
       <PortalSidebar key={String(collapsed) + drawer} groups={portalNav} activeId={active} onSelect={(i) => setActive(i.id)} variant={variant as never} activeStyle={activeStyle as never}
-        collapsed={c} onCollapsedChange={setC} floating={floating} drawer={drawer} open={open} onOpenChange={setOpen} subtitle="Powered by Sunhub"
-        user={{ name: "Ayesha Khan", email: "ayesha@sunhub.com" }} onLogout={() => {}} storageKey="pg:portal-sidebar" className={className} />
+        collapsed={c} onCollapsedChange={setC} floating={floating} drawer={drawer} open={open} onOpenChange={setOpen} subtitle="Powered by Kitebase"
+        user={{ name: "Malik Mueez", email: "mueez@kitebase.com" }} onLogout={() => {}} storageKey="pg:portal-sidebar" className={className} />
       <div className="m-3 flex-1 rounded-[20px] bg-[var(--ui-surface)] p-8 text-sm text-[var(--ui-text)] shadow-[var(--ui-shadow-card)]">
         {drawer && <button type="button" onClick={() => setOpen(true)} className="mb-4 rounded-md bg-primary px-3 py-1.5 text-white">Open menu</button>}
         <p>Active: <b className="text-[var(--ui-heading)]">{active}</b></p>
@@ -121,7 +121,7 @@ function FilterBarDemo({ className }: { className: string }) {
         search={<SearchInput placeholder="Search orders…" />}
         filters={<>
           <MultiSelect label="Status" options={["Paid", "Pending", "Refunded", "Failed"]} value={status} onChange={setStatus} />
-          <Select placeholder="Owner" prefix="Owner:" options={["Ayesha", "Bilal", "Hina"]} value={owner} onChange={setOwner} />
+          <Select placeholder="Owner" prefix="Owner:" options={["Mueez", "Bilal", "Hina"]} value={owner} onChange={setOwner} />
           <DateRangePicker />
         </>}
         actions={<>
@@ -186,7 +186,7 @@ export const dashboardEntries: ComponentEntry[] = [
     controls: [
       { type: "select", name: "sidebarVariant", label: "sidebar", options: ["light", "dark", "navy", "brand", "floating", "glass"], default: "light" },
       { type: "select", name: "statVariant", label: "stat cards", options: ["default", "filled", "gradient", "outline", "compact"], default: "default" },
-      { type: "text", name: "brand", default: "Sunline" },
+      { type: "text", name: "brand", default: "Kitebase" },
       { type: "boolean", name: "defaultCollapsed", label: "collapsed sidebar", default: false },
       { type: "boolean", name: "loading", default: false },
     ],
@@ -223,8 +223,8 @@ export const dashboardEntries: ComponentEntry[] = [
     code: (v, cls) => el("Sidebar", {
       groups: { expr: "nav" }, activeId: { expr: "active" }, onSelect: { expr: "(item) => setActive(item.id)" },
       ...diff({ variant: s(v, "variant"), indicator: s(v, "indicator") }, { variant: "light", indicator: "fill" }),
-      collapsed: { expr: "collapsed" }, onCollapsedChange: { expr: "setCollapsed" }, title: "Sunline",
-      footer: b(v, "footer") ? { expr: '<UserCard name="Ayesha Khan" email="ayesha@sunline.io" collapsed={collapsed} />' } : undefined, className: cls,
+      collapsed: { expr: "collapsed" }, onCollapsedChange: { expr: "setCollapsed" }, title: "Kitebase",
+      footer: b(v, "footer") ? { expr: '<UserCard name="Malik Mueez" email="mueez@kitebase.io" collapsed={collapsed} />' } : undefined, className: cls,
     }),
   },
   {
@@ -245,7 +245,7 @@ export const dashboardEntries: ComponentEntry[] = [
       ...diff({ variant: s(v, "variant"), activeStyle: s(v, "activeStyle"), floating: b(v, "floating") }, { variant: "navy", activeStyle: "text", floating: true }),
       collapsed: { expr: "collapsed" }, onCollapsedChange: { expr: "setCollapsed" },
       ...(b(v, "drawer") ? { drawer: true, open: { expr: "menuOpen" }, onOpenChange: { expr: "setMenuOpen" } } : {}),
-      user: { expr: '{ name: "Ayesha Khan", email: "ayesha@sunhub.com" }' }, onLogout: { expr: "logout" }, storageKey: "app.sidebar", className: cls,
+      user: { expr: '{ name: "Malik Mueez", email: "mueez@kitebase.com" }' }, onLogout: { expr: "logout" }, storageKey: "app.sidebar", className: cls,
     }),
   },
   {
@@ -262,15 +262,15 @@ export const dashboardEntries: ComponentEntry[] = [
       <Topbar variant={s(v, "variant") as never} notifications={Number(v.notifications)} onMenuClick={b(v, "menu") ? () => {} : undefined} className={cls}
         breadcrumbs={<Breadcrumbs items={[{ label: "Sales", icon: "home" }, { label: "Deals" }, { label: "Active deals" }]} />}
         search={b(v, "search") ? <SearchInput placeholder="Search deals, buyers…" shortcut="⌘K" /> : undefined}
-        user={{ name: "Ayesha Khan", role: "Sales manager" }}
-        userMenu={[{ type: "label", label: "ayesha@sunline.io" }, { label: "Profile", icon: "user" }, { label: "Settings", icon: "settings", shortcut: "⌘," }, { type: "divider" }, { label: "Log out", icon: "logout", danger: true }]} />
+        user={{ name: "Malik Mueez", role: "Sales manager" }}
+        userMenu={[{ type: "label", label: "mueez@kitebase.io" }, { label: "Profile", icon: "user" }, { label: "Settings", icon: "settings", shortcut: "⌘," }, { type: "divider" }, { label: "Log out", icon: "logout", danger: true }]} />
     ),
     code: (v, cls) => el("Topbar", {
       ...diff({ variant: s(v, "variant") }, { variant: "default" }),
       breadcrumbs: { expr: '<Breadcrumbs items={[{ label: "Sales", icon: "home" }, { label: "Deals" }]} />' },
       search: b(v, "search") ? { expr: '<SearchInput placeholder="Search…" shortcut="⌘K" />' } : undefined,
       notifications: Number(v.notifications), onMenuClick: b(v, "menu") ? { expr: "() => setDrawerOpen(true)" } : undefined,
-      user: { expr: '{ name: "Ayesha Khan", role: "Sales manager" }' },
+      user: { expr: '{ name: "Malik Mueez", role: "Sales manager" }' },
       userMenu: { expr: '[\n    { label: "Profile", icon: "user" },\n    { type: "divider" },\n    { label: "Log out", icon: "logout", danger: true },\n  ]' }, className: cls,
     }),
   },
@@ -602,7 +602,7 @@ export const dashboardEntries: ComponentEntry[] = [
     render: (_v, cls) => <FilterBarDemo className={cls} />,
     code: (_v, cls) => el("FilterBar", {
       search: { expr: "<SearchInput placeholder=\"Search orders…\" />" },
-      filters: { expr: '<>\n    <MultiSelect label="Status" options={["Paid", "Pending"]} value={status} onChange={setStatus} />\n    <Select prefix="Owner:" options={["Ayesha", "Bilal"]} />\n    <DateRangePicker />\n  </>' },
+      filters: { expr: '<>\n    <MultiSelect label="Status" options={["Paid", "Pending"]} value={status} onChange={setStatus} />\n    <Select prefix="Owner:" options={["Mueez", "Bilal"]} />\n    <DateRangePicker />\n  </>' },
       actions: { expr: "<Button>New order</Button>" }, activeCount: { expr: "status.length" },
       chips: { expr: "<FilterChips chips={chips} onRemove={removeChip} onClear={clearAll} />" }, className: cls,
     }),

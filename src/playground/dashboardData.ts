@@ -119,7 +119,7 @@ export const activity: ActivityItem[] = [
 ];
 
 export const topSellers: ProgressListItem[] = [
-  { label: "Ayesha Khan", value: 18400, avatar: "AK", sublabel: "42 deals" },
+  { label: "Malik Mueez", value: 18400, avatar: "MM", sublabel: "42 deals" },
   { label: "Bilal Raza", value: 15200, avatar: "BR", sublabel: "36 deals" },
   { label: "Hina Malik", value: 11900, avatar: "HM", sublabel: "29 deals" },
   { label: "Omar Farooq", value: 8300, avatar: "OF", sublabel: "21 deals" },

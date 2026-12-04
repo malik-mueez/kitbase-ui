@@ -16,7 +16,7 @@ const page = "min-h-[100dvh] bg-[var(--ui-bg-layout)] font-sans text-[var(--ui-t
 const heading = "font-display font-semibold text-[var(--ui-heading)]";
 const initials = (n: string) => n.split(" ").map((p) => p[0]).join("").slice(0, 2);
 
-function Logo({ light, name = "Sales Portal" }: { light?: boolean; name?: string }) {
+function Logo({ light, name = "Kitebase" }: { light?: boolean; name?: string }) {
   return (
     <span className={cn("inline-flex items-center gap-2 font-display text-lg font-bold", light ? "text-white" : "text-[var(--ui-heading)]")}>
       <span className="flex size-9 items-center justify-center rounded-xl bg-[#fa8c15] text-sm text-white">{name.slice(0, 2).toUpperCase()}</span>{name}
@@ -42,11 +42,11 @@ const AUTH_COPY: Record<AuthMode, { title: string; text: string; cta: string }> 
   signin: { title: "Welcome back", text: "Sign in to continue to your portal.", cta: "Sign in" },
   signup: { title: "Create your account", text: "Start selling in minutes. No card needed.", cta: "Create account" },
   forgot: { title: "Forgot password?", text: "Enter your email and we'll send you a reset link.", cta: "Send reset link" },
-  lock: { title: "Hi Ayesha, welcome back", text: "Your session is locked. Enter your password to unlock.", cta: "Unlock" },
-  twoStep: { title: "Verify it's you", text: "Enter the 6-digit code we sent to ay••••@sunhub.com.", cta: "Verify" },
+  lock: { title: "Hi Mueez, welcome back", text: "Your session is locked. Enter your password to unlock.", cta: "Unlock" },
+  twoStep: { title: "Verify it's you", text: "Enter the 6-digit code we sent to ay••••@kitebase.com.", cta: "Verify" },
 };
 
-export function AuthPage({ mode = "signin", layout = "split", brand = "Sales Portal", onSubmit, className }: AuthPageProps) {
+export function AuthPage({ mode = "signin", layout = "split", brand = "Kitebase", onSubmit, className }: AuthPageProps) {
   const [show, setShow] = useState(false);
   const c = AUTH_COPY[mode];
   const submit = (e: FormEvent<HTMLFormElement>) => { e.preventDefault(); onSubmit?.(Object.fromEntries(new FormData(e.currentTarget)) as Record<string, string>); };
@@ -60,7 +60,7 @@ export function AuthPage({ mode = "signin", layout = "split", brand = "Sales Por
   const form = (
     <form onSubmit={submit} className="w-full max-w-sm space-y-4">
       {layout !== "split" && <div className="mb-6 flex justify-center"><Logo name={brand} /></div>}
-      {mode === "lock" && <span className="mx-auto flex size-16 items-center justify-center rounded-full bg-primary/10 text-lg font-semibold text-primary">AK</span>}
+      {mode === "lock" && <span className="mx-auto flex size-16 items-center justify-center rounded-full bg-primary/10 text-lg font-semibold text-primary">MM</span>}
       {mode === "twoStep" && <span className="mx-auto flex size-14 items-center justify-center rounded-2xl bg-primary/10 text-primary"><Icon name="shield" size={26} /></span>}
       <div className={cn((mode === "lock" || mode === "twoStep" || layout !== "split") && "text-center")}>
         <h1 className={cn(heading, "text-2xl")}>{c.title}</h1>
@@ -72,7 +72,7 @@ export function AuthPage({ mode = "signin", layout = "split", brand = "Sales Por
           <div className="flex items-center gap-3 text-xs text-[var(--ui-text-secondary)]"><span className="h-px flex-1 bg-[var(--ui-border)]" />or with email<span className="h-px flex-1 bg-[var(--ui-border)]" /></div>
         </>
       )}
-      {mode === "signup" && <Input name="name" label="Full name" placeholder="Ayesha Khan" required />}
+      {mode === "signup" && <Input name="name" label="Full name" placeholder="Malik Mueez" required />}
       {(mode === "signin" || mode === "signup" || mode === "forgot") && <Input name="email" type="email" label="Email" placeholder="you@company.com" required />}
       {(mode === "signin" || mode === "signup" || mode === "lock") && password()}
       {mode === "twoStep" && <div className="flex justify-center"><PinInput length={6} /></div>}
@@ -300,7 +300,7 @@ export function InvoicePage({ variant = "classic", className }: { variant?: "cla
       <div className="mx-auto mb-4 flex max-w-4xl flex-wrap justify-end gap-2"><button type="button" className={ghostBtn}><Icon name="download" size={16} />Download</button><button type="button" className={cn(primaryBtn, "w-auto")}><Icon name="send" size={16} />Send invoice</button></div>
       <article className="mx-auto max-w-4xl overflow-hidden rounded-[var(--ui-radius-card)] border border-[var(--ui-border)] bg-[var(--ui-surface)] shadow-[var(--ui-shadow-card)]">
         <header className={cn("flex flex-wrap items-start justify-between gap-6 p-8", modern ? "bg-[#003366] text-white" : "border-b border-[var(--ui-border)]")}>
-          <div><Logo light={modern} /><p className={cn("mt-3 text-sm", modern ? "text-white/70" : "text-[var(--ui-text-secondary)]")}>1200 Market St, San Francisco<br />billing@sunhub.com</p></div>
+          <div><Logo light={modern} /><p className={cn("mt-3 text-sm", modern ? "text-white/70" : "text-[var(--ui-text-secondary)]")}>1200 Market St, San Francisco<br />billing@kitebase.com</p></div>
           <div className="text-right"><p className={cn("font-display text-3xl font-bold", modern ? "text-white" : "text-[var(--ui-heading)]")}>INVOICE</p><p className={cn("mt-1 font-mono text-sm", modern ? "text-[#fa8c15]" : "text-primary")}>#INV-2044</p><StatusTag tone="success" variant={modern ? "solid" : "soft"} className="mt-3">Paid</StatusTag></div>
         </header>
         <div className="grid gap-6 p-8 text-sm sm:grid-cols-3">

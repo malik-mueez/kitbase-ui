@@ -86,7 +86,7 @@ function FormDemo({ layout, disabled }: { layout: string; disabled: boolean }) {
       onFinish={async (values) => { await new Promise((r) => setTimeout(r, 800)); message.success(`Saved deal for ${values.name}`); form.reset(); }}
       onFinishFailed={() => message.error("Please fix the highlighted fields")}>
       <FormItem name="name" label="Buyer name" rules={[{ required: true }, { min: 2 }]}>
-        {(f) => <Input id={f.id} disabled={f.disabled} value={String(f.value)} onChange={(e) => f.onChange(e.target.value)} placeholder="Ayesha Khan" />}
+        {(f) => <Input id={f.id} disabled={f.disabled} value={String(f.value)} onChange={(e) => f.onChange(e.target.value)} placeholder="Malik Mueez" />}
       </FormItem>
       <FormItem name="email" label="Email" rules={[{ required: true }, { type: "email" }]} help="We send the offer here.">
         {(f) => <Input id={f.id} disabled={f.disabled} value={String(f.value)} onChange={(e) => f.onChange(e.target.value)} placeholder="name@company.com" />}
@@ -121,10 +121,10 @@ function TagsDemo({ variant, size, closable }: { variant: string; size: string; 
 }
 
 const people = [
-  { name: "Ayesha Khan", email: "ayesha@sunline.io", deals: 14, status: "success" as const, label: "Active" },
-  { name: "Bilal Ahmed", email: "bilal@sunline.io", deals: 9, status: "warning" as const, label: "Away" },
-  { name: "Sara Malik", email: "sara@sunline.io", deals: 21, status: "success" as const, label: "Active" },
-  { name: "Omar Farooq", email: "omar@sunline.io", deals: 3, status: "default" as const, label: "Invited" },
+  { name: "Malik Mueez", email: "mueez@kitebase.io", deals: 14, status: "success" as const, label: "Active" },
+  { name: "Bilal Ahmed", email: "bilal@kitebase.io", deals: 9, status: "warning" as const, label: "Away" },
+  { name: "Sara Malik", email: "sara@kitebase.io", deals: 21, status: "success" as const, label: "Active" },
+  { name: "Omar Farooq", email: "omar@kitebase.io", deals: 3, status: "default" as const, label: "Invited" },
 ];
 
 /* ───────────── entries ───────────── */
@@ -216,7 +216,7 @@ export const kitEntries: ComponentEntry[] = [
       { type: "select", name: "labelAlign", options: ["left", "center", "right"], default: "left" },
       { type: "boolean", name: "dashed", default: false },
     ],
-    render: (v, cls) => <div className="w-full max-w-lg"><Paragraph>Buyer: Ayesha Khan</Paragraph><Divider label={s(v, "label") || undefined} labelAlign={s(v, "labelAlign") as never} dashed={b(v, "dashed")} className={cls} /><Paragraph>Card ending 4242</Paragraph></div>,
+    render: (v, cls) => <div className="w-full max-w-lg"><Paragraph>Buyer: Malik Mueez</Paragraph><Divider label={s(v, "label") || undefined} labelAlign={s(v, "labelAlign") as never} dashed={b(v, "dashed")} className={cls} /><Paragraph>Card ending 4242</Paragraph></div>,
     code: (v, cls) => el("Divider", { label: s(v, "label"), ...diff({ labelAlign: s(v, "labelAlign") }, { labelAlign: "center" }), dashed: b(v, "dashed"), className: cls }),
   },
   {
@@ -284,7 +284,7 @@ export const kitEntries: ComponentEntry[] = [
       <List className={`w-full max-w-lg ${cls}`} items={b(v, "empty") ? [] : people} bordered={b(v, "bordered")} size={s(v, "size") as never} loading={b(v, "loading")} header={b(v, "header") ? "Sales team" : undefined} rowKey={(p) => p.email}
         renderItem={(p) => <ListItem avatar={<Avatar name={p.name} size="sm" />} title={p.name} description={`${p.email} · ${p.deals} deals`} actions={<Tag color={p.status}>{p.label}</Tag>} />} />
     ),
-    preamble: () => `const people = [\n  { name: "Ayesha Khan", email: "ayesha@sunline.io", deals: 14 },\n  // …\n];`,
+    preamble: () => `const people = [\n  { name: "Malik Mueez", email: "mueez@kitebase.io", deals: 14 },\n  // …\n];`,
     code: (v, cls) => el("List", { items: { expr: "people" }, bordered: b(v, "bordered"), ...diff({ size: s(v, "size") }, { size: "md" }), loading: b(v, "loading"), header: b(v, "header") ? "Sales team" : undefined, rowKey: { expr: "(p) => p.email" }, className: cls,
       renderItem: { expr: "(p) => (\n    <ListItem avatar={<Avatar name={p.name} size=\"sm\" />} title={p.name} description={p.email} />\n  )" } }),
   },

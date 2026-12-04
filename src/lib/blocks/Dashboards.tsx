@@ -45,7 +45,7 @@ export interface AdminShellProps {
 const shellBtn = "flex size-9 items-center justify-center rounded-[var(--ui-radius)] text-current opacity-75 transition hover:bg-black/5 hover:opacity-100 dark:hover:bg-white/10";
 
 /** Page frame: sidebar (or top menu), header and a scrolling content area. Drawer below 1200px. */
-export function AdminShell({ nav = D.sampleNav, activeId, onNavigate, layout = "floating", sidebarVariant = "navy", preset, scheme, width = "fluid", topbar = "light", sidebarSize = "default", sidebarUser = true, headerExtra, brand = "Sales Portal", user = { name: "Ayesha Khan", email: "ayesha@sunhub.com" }, title = "Dashboard", children, className }: AdminShellProps) {
+export function AdminShell({ nav = D.sampleNav, activeId, onNavigate, layout = "floating", sidebarVariant = "navy", preset, scheme, width = "fluid", topbar = "light", sidebarSize = "default", sidebarUser = true, headerExtra, brand = "Kitebase", user = { name: "Malik Mueez", email: "mueez@kitebase.com" }, title = "Dashboard", children, className }: AdminShellProps) {
   const [active, setActive] = useState(activeId ?? nav[0]?.items[0]?.id);
   const [menu, setMenu] = useState(false);
   const groupOf = (id?: string) => Math.max(0, nav.findIndex((g) => g.items.some((i) => i.id === id || i.children?.some((c) => c.id === id))));
@@ -182,7 +182,7 @@ function SalesDashboard({ statVariant, loading }: TemplateBodyProps) {
   const [metric, setMetric] = useState("Revenue");
   return (
     <>
-      <Greeting title="Good morning, Ayesha" text="Here is what is happening with your deals today." />
+      <Greeting title="Good morning, Mueez" text="Here is what is happening with your deals today." />
       <Stats items={D.salesStats} variant={statVariant} loading={loading} />
       <div className="grid gap-5 xl:grid-cols-3">
         <Widget title="Revenue" subtitle="Compared with last year" className="xl:col-span-2" extra={<SegmentedControl size="sm" options={["Revenue", "Orders"]} value={metric} onChange={setMetric} />}>

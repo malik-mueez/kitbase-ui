@@ -62,3 +62,9 @@ export { AuthShowcase, FxShowcaseGrid, type AuthShowcaseProps, type AuthDesign, 
 export { LandingTheme, LandingNav, LandingHero, LogoCloud, StatementSection, FeatureBento, StickyFeatures, HorizontalShowcase, StackedCards, StatsBand, TestimonialWall, CtaReveal, LandingFooter, type LandingThemeName, type HeroVariant, type LandingNavProps, type LandingHeroProps, type LogoCloudProps, type StatementSectionProps, type FeatureBentoProps, type StickyFeaturesProps, type HorizontalShowcaseProps, type StackedCardsProps, type StatsBandProps, type TestimonialWallProps, type CtaRevealProps, type LandingFooterProps } from "./landing/Sections";
 export { LandingPage, landingKinds, PortfolioHero, ProjectGrid, ServicesList, ProductGrid, MarketHero, CategoryGrid, ListingGrid, type LandingPageProps, type LandingKind, type ProjectGridProps, type ServicesListProps, type ProductGridProps, type MarketHeroProps, type CategoryGridProps, type ListingGridProps, type PortfolioHeroProps } from "./landing/Kinds";
 export { ThemeCustomizer, adminPresets, defaultAdminSettings, type ThemeCustomizerProps, type AdminSettings, type AdminPreset, type AdminPresetName } from "./blocks/Customizer";
+
+// Apps
+export { CalendarApp, ChatApp, KanbanApp, EmailApp, FileManager, SettingsPage, NotificationsCenter, InvoiceBuilder, type CalendarAppProps, type CalendarEvent, type AppScreenProps } from "./blocks/Apps";
+
+// Advanced components
+export { CommandPalette, Lightbox, Tour, CookieBanner, RichTextEditor, MegaMenu, type CommandPaletteProps, type CommandItem, type LightboxProps, type LightboxImage, type TourProps, type TourStep, type CookieBannerProps, type RichTextEditorProps, type MegaMenuProps, type MegaMenuItem, type MegaMenuLink } from "./components/Advanced";

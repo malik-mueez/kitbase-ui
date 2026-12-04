@@ -20,7 +20,7 @@ const GRADS = ["#155dfc,#7c3aed", "#fa8c15,#e11d48", "#10b981,#0ea5e9", "#a855f7
 const grad = (i: number, deg = 135) => `linear-gradient(${deg}deg, ${GRADS[i % GRADS.length].split(",")[0]}, ${GRADS[i % GRADS.length].split(",")[1]})`;
 
 /* ── Portfolio ── */
-export function PortfolioHero({ name = "Ayesha Khan", role = "Product designer & front-end developer" }: { name?: string; role?: string }) {
+export function PortfolioHero({ name = "Malik Mueez", role = "Product designer & front-end developer" }: { name?: string; role?: string }) {
   return (
     <section className="relative flex min-h-[100dvh] flex-col justify-end overflow-hidden pb-16">
       <FxBackground variant="noise" />
@@ -36,7 +36,7 @@ export function PortfolioHero({ name = "Ayesha Khan", role = "Product designer &
   );
 }
 
-export function ProjectGrid({ projects = ["Sunhub marketplace", "Ledger banking app", "Atlas travel", "Nova design system", "Pulse fitness", "Orbit analytics"] }: { projects?: string[] }) {
+export function ProjectGrid({ projects = ["Kitebase marketplace", "Ledger banking app", "Atlas travel", "Nova design system", "Pulse fitness", "Orbit analytics"] }: { projects?: string[] }) {
   return (
     <section className={cn(container, "py-24")}>
       <div className="flex items-end justify-between gap-4"><div><p className={eyebrow}>Selected work</p><h2 className={cn(h2, "mt-4")}>Projects</h2></div><span className="font-mono text-sm text-[var(--lp-muted)]">({String(projects.length).padStart(2, "0")})</span></div>
@@ -183,7 +183,7 @@ const KINDS: Record<LandingKind, KindConfig> = {
     body: <><LogoCloud /><StatementSection /><FeatureBento /><StickyFeatures /><HorizontalShowcase /><StackedCards /></>,
   },
   portfolio: {
-    brand: "Ayesha.", links: ["Work", "About", "Services", "Contact"], cta: "Hire me", ctaTitle: "Have a project in mind?",
+    brand: "Mueez.", links: ["Work", "About", "Services", "Contact"], cta: "Hire me", ctaTitle: "Have a project in mind?",
     hero: () => <PortfolioHero />,
     body: <><ProjectGrid /><div className="py-10"><Marquee speed={24}>{["Figma", "React", "Next.js", "Tailwind", "Motion", "Design systems", "Prototyping"].map((s) => <span key={s} className="font-display text-6xl font-bold whitespace-nowrap text-[var(--lp-fg)]/15">{s} ✦</span>)}</Marquee></div><StatementSection text="I believe good design is invisible. It removes friction, earns trust and quietly makes people's work a little easier every day." /><HorizontalShowcase items={["Research", "Wireframes", "Visual design", "Prototype", "Build", "Ship"]} /></>,
     stats: [{ v: 8, s: "+", l: "Years of experience" }, { v: 64, s: "", l: "Projects shipped" }, { v: 31, s: "", l: "Happy clients" }, { v: 12, s: "", l: "Awards" }],
@@ -201,7 +201,7 @@ const KINDS: Record<LandingKind, KindConfig> = {
     stats: [{ v: 250, s: "k+", l: "Happy customers" }, { v: 4.9, s: "★", l: "Average rating", d: 1 }, { v: 2, s: " days", l: "Delivery" }, { v: 100, s: "%", l: "Carbon neutral" }],
   },
   marketplace: {
-    brand: "Sunhub", links: ["Browse", "Sell", "Pricing", "Help"], cta: "Post a listing", ctaTitle: "Start selling in minutes",
+    brand: "Solmarket", links: ["Browse", "Sell", "Pricing", "Help"], cta: "Post a listing", ctaTitle: "Start selling in minutes",
     hero: () => <MarketHero />,
     body: <><CategoryGrid /><ListingGrid /><StickyFeatures /><LogoCloud label="Trusted by 3,000+ distributors" /></>,
   },

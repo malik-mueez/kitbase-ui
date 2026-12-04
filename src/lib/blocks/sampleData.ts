@@ -78,7 +78,7 @@ export const heat = Array.from({ length: 7 * 20 }, (_, i) => Math.max(0, Math.ro
 
 export const topPages: ProgressListItem[] = [{ label: "/dashboard", value: 8420 }, { label: "/listings", value: 6210 }, { label: "/offers", value: 4380 }, { label: "/invoices", value: 2950 }, { label: "/settings", value: 1240 }];
 export const countries: ProgressListItem[] = [{ label: "United States", value: 38, max: 100, sublabel: "12,480 users" }, { label: "Germany", value: 21, max: 100, sublabel: "6,890 users" }, { label: "Pakistan", value: 17, max: 100, sublabel: "5,560 users" }, { label: "Canada", value: 12, max: 100, sublabel: "3,920 users" }];
-export const sellers: ProgressListItem[] = [{ label: "Ayesha Khan", value: 32480, max: 40000, sublabel: "Solar panels" }, { label: "Daniel Ortiz", value: 27120, max: 40000, sublabel: "Inverters" }, { label: "Mei Lin", value: 19840, max: 40000, sublabel: "Batteries" }, { label: "Omar Farooq", value: 14260, max: 40000, sublabel: "Mounting" }];
+export const sellers: ProgressListItem[] = [{ label: "Malik Mueez", value: 32480, max: 40000, sublabel: "Solar panels" }, { label: "Daniel Ortiz", value: 27120, max: 40000, sublabel: "Inverters" }, { label: "Mei Lin", value: 19840, max: 40000, sublabel: "Batteries" }, { label: "Omar Farooq", value: 14260, max: 40000, sublabel: "Mounting" }];
 
 export const activityItems: ActivityItem[] = [
   { id: 1, title: "New offer on Mono 450W panels", description: "Daniel Ortiz offered $0.21/W for 2 containers", time: "2m ago", icon: "tag", tone: "primary", unread: true },
@@ -98,7 +98,7 @@ export const sampleOrders: SampleOrder[] = Array.from({ length: 16 }, (_, i) => 
 
 export interface SampleProject { id: string; name: string; lead: string; progress: number; due: string; status: "On track" | "At risk" | "Done" | "Paused" }
 export const sampleProjects: SampleProject[] = [
-  { id: "p1", name: "Marketplace redesign", lead: "Ayesha Khan", progress: 72, due: "Dec 18", status: "On track" },
+  { id: "p1", name: "Marketplace redesign", lead: "Malik Mueez", progress: 72, due: "Dec 18", status: "On track" },
   { id: "p2", name: "Invoice automation", lead: "Omar Farooq", progress: 45, due: "Dec 22", status: "At risk" },
   { id: "p3", name: "Stripe payouts", lead: "Mei Lin", progress: 100, due: "Nov 30", status: "Done" },
   { id: "p4", name: "Mobile listing flow", lead: "Daniel Ortiz", progress: 28, due: "Jan 09", status: "On track" },
@@ -115,10 +115,10 @@ export const sampleCoins: SampleCoin[] = [
 ];
 
 export const team = [
-  { name: "Ayesha Khan", role: "Head of Sales", email: "ayesha@sunhub.com", status: "online" as const, projects: 12, tasks: 48 },
-  { name: "Daniel Ortiz", role: "Account Executive", email: "daniel@sunhub.com", status: "busy" as const, projects: 8, tasks: 31 },
-  { name: "Mei Lin", role: "Product Designer", email: "mei@sunhub.com", status: "online" as const, projects: 6, tasks: 22 },
-  { name: "Omar Farooq", role: "Backend Engineer", email: "omar@sunhub.com", status: "offline" as const, projects: 9, tasks: 40 },
-  { name: "Sara Malik", role: "Marketing Lead", email: "sara@sunhub.com", status: "online" as const, projects: 5, tasks: 17 },
-  { name: "Leo Brandt", role: "Support", email: "leo@sunhub.com", status: "offline" as const, projects: 3, tasks: 64 },
+  { name: "Malik Mueez", role: "Head of Sales", email: "mueez@kitebase.com", status: "online" as const, projects: 12, tasks: 48 },
+  { name: "Daniel Ortiz", role: "Account Executive", email: "daniel@kitebase.com", status: "busy" as const, projects: 8, tasks: 31 },
+  { name: "Mei Lin", role: "Product Designer", email: "mei@kitebase.com", status: "online" as const, projects: 6, tasks: 22 },
+  { name: "Omar Farooq", role: "Backend Engineer", email: "omar@kitebase.com", status: "offline" as const, projects: 9, tasks: 40 },
+  { name: "Sara Malik", role: "Marketing Lead", email: "sara@kitebase.com", status: "online" as const, projects: 5, tasks: 17 },
+  { name: "Leo Brandt", role: "Support", email: "leo@kitebase.com", status: "offline" as const, projects: 3, tasks: 64 },
 ];

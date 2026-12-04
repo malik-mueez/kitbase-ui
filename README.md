@@ -1,6 +1,23 @@
-# My UI — Component library & style guide
+# Kitebase UI
 
-Our own React UI kit for the sales portal and future apps: an antd/Material-style set of components with our own code, colours and look. The playground doubles as the style guide; the same components publish to npm.
+**Dashboards, apps, landing pages and creative motion for React + Tailwind.** It has no runtime dependencies beyond `clsx` and `tailwind-merge`. Light and dark themes come from CSS tokens, and you can copy any piece's source.
+
+```bash
+npm i kitebase          # use as a package
+npx kitebase add Apps   # or copy the source into your project
+```
+
+| Tab | What's in it |
+|---|---|
+| **Components** | 100+ primitives, charts, tables, forms, overlays, plus **Advanced**: CommandPalette, Lightbox, Tour, CookieBanner, RichTextEditor, MegaMenu |
+| **Sections** | Landing building blocks: heroes, bento, sticky features, marquee, stats, testimonials, CTA, footer, products, listings |
+| **Dashboards** | Six templates and a standalone Theme customizer |
+| **Apps** | Calendar, Chat, Kanban, Email, File manager, Settings, Notifications, Invoice builder |
+| **Pages** | Auth, error and status, pricing, profile, invoice, FAQ, team, timeline |
+| **Unique** | Button, toggle, text, card, background, scroll and auth FX |
+| **Landing** | SaaS, Portfolio, Agency, Ecommerce, Marketplace, Dashboard product |
+
+See [CHANGELOG.md](CHANGELOG.md) and [LICENSE.md](LICENSE.md) (Free core + Pro / Extended).
 
 ## Features
 - **Live preview** inside an iframe, so Tailwind breakpoints (`sm:`, `md:`, `lg:`) respond for real
@@ -66,7 +83,7 @@ brand.config.ts          your name / package name
 1. **Keep status colours fixed.** Success, warning and danger mean the same thing in every brand; only `--ui-primary` changes.
 2. **Express identity through tokens, not hard-coded colors.** Add new variables to `src/lib/theme.css` (e.g. `--ui-surface`, `--ui-font-body`) and reference them in classes like `bg-[var(--ui-surface)]`.
 3. **Ship presets.** Add an entry to `THEME_PRESETS` in `src/playground/App.tsx` — each one is a distinct personality from the same components.
-4. **Prefer our components over raw antd.** When the sales portal needs something new, add it here first, then use it there.
+4. **Prefer our components over raw antd.** When an app needs something new, add it here first, then use it there.
 5. **Always support reduced motion and keyboard focus.** It's what separates a library from a demo.
 
 ## Add a new component

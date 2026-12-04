@@ -3,8 +3,8 @@
 // ─────────────────────────────────────────────────────────────
 export const brand = {
   /** Display name shown in the playground */
-  name: "My UI",
+  name: "Kitebase UI",
   /** npm package name used in generated import statements */
-  packageName: "my-ui",
-  tagline: "Preview, customize and copy production-ready React components.",
+  packageName: "kitebase",
+  tagline: "Dashboards, landing pages and creative UI for React. Zero dependencies.",
 };

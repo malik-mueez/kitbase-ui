@@ -4,6 +4,7 @@ import { diff, el } from "./codegen";
 import { dashboardEntries } from "./dashboardRegistry";
 import { kitEntries } from "./kitRegistry";
 import { pagesEntries } from "./pagesRegistry";
+import { appsEntries } from "./appsRegistry";
 import { fxEntries } from "./fxRegistry";
 
 export type Values = Record<string, string | boolean>;
@@ -16,7 +17,7 @@ export type Control =
 export interface ComponentEntry {
   id: string;
   name: string;
-  category: "Dashboard" | "Charts" | "Data" | "Filters" | "Loaders" | "Overlays" | "Actions" | "Forms" | "Display" | "Feedback" | "Navigation" | "Foundations" | "Layout" | "Pages" | "Buttons FX" | "Toggles FX" | "Text FX" | "Cards FX" | "Backgrounds" | "Scroll FX" | "Auth FX" | "Sections" | "Landing";
+  category: "Dashboard" | "Charts" | "Data" | "Filters" | "Loaders" | "Overlays" | "Actions" | "Forms" | "Display" | "Feedback" | "Navigation" | "Foundations" | "Layout" | "Pages" | "Buttons FX" | "Toggles FX" | "Text FX" | "Cards FX" | "Backgrounds" | "Scroll FX" | "Auth FX" | "Sections" | "Landing" | "Apps" | "Advanced" | "Customizer";
   description: string;
   typeName: string;
   imports: string[];
@@ -177,7 +178,7 @@ const baseEntries: ComponentEntry[] = [
     imports: ["Avatar"],
     sourceFile: "components/Avatar",
     controls: [
-      { type: "text", name: "name", default: "Ayesha Khan" },
+      { type: "text", name: "name", default: "Malik Mueez" },
       { type: "select", name: "size", options: ["sm", "md", "lg", "xl"], default: "lg" },
       { type: "select", name: "status", options: ["none", "online", "offline", "busy"], default: "online" },
       { type: "text", name: "src", label: "image url", default: "" },
@@ -231,7 +232,7 @@ const baseEntries: ComponentEntry[] = [
   },
 ];
 
-export const registry: ComponentEntry[] = [...kitEntries, ...baseEntries, ...dashboardEntries, ...pagesEntries, ...fxEntries];
+export const registry: ComponentEntry[] = [...kitEntries, ...baseEntries, ...dashboardEntries, ...pagesEntries, ...fxEntries, ...appsEntries];
 
 export const defaultsFor = (entry: ComponentEntry): Values =>
   Object.fromEntries(entry.controls.map((c) => [c.name, c.default]));

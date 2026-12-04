@@ -298,7 +298,7 @@ function StatNumber({ v, s, d }: { v: number; s: string; d?: number }) {
 /* ── Testimonials: two rows drifting in opposite directions ── */
 const QUOTES = [
   ["Closed our biggest container deal in a week.", "Daniel Ortiz", "Helio Traders"], ["Invoices finally chase themselves.", "Mei Lin", "Nova Solar"], ["Our team stopped living in email.", "Omar Farooq", "Volt & Co"],
-  ["The cleanest B2B tool we use.", "Sara Malik", "GreenGrid"], ["Offers in chat changed everything.", "Leo Brandt", "Atlas Power"], ["Payouts in two days, every time.", "Ayesha Khan", "Sunpeak"],
+  ["The cleanest B2B tool we use.", "Sara Malik", "GreenGrid"], ["Offers in chat changed everything.", "Leo Brandt", "Atlas Power"], ["Payouts in two days, every time.", "Malik Mueez", "Sunpeak"],
 ];
 export function TestimonialWall() {
   const card = ([q, n, c]: string[]) => (

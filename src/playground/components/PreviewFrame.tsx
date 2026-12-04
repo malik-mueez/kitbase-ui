@@ -6,7 +6,7 @@ import { createPortal } from "react-dom";
  * respond to the frame width — real responsive previews, not just a narrow div.
  * Parent stylesheets are mirrored into the frame (also on HMR updates).
  */
-export function PreviewFrame({ children, dark, vars, height, bare = false, refreshKey }: { children: ReactNode; dark: boolean; vars: CSSProperties; height: number; bare?: boolean; /** Re-apply theme when this changes (a demo may have toggled it) */ refreshKey?: string }) {
+export function PreviewFrame({ children, dark, vars, height, bare = false, refreshKey, dir = "ltr" }: { children: ReactNode; dark: boolean; vars: CSSProperties; height: number; bare?: boolean; dir?: "ltr" | "rtl"; /** Re-apply theme when this changes (a demo may have toggled it) */ refreshKey?: string }) {
   const ref = useRef<HTMLIFrameElement>(null);
   const [mount, setMount] = useState<HTMLElement | null>(null);
 
@@ -42,12 +42,13 @@ export function PreviewFrame({ children, dark, vars, height, bare = false, refre
       html.style.colorScheme = dark ? "dark" : "light";
     };
     apply();
+    html.dir = dir;
     for (const [k, v] of Object.entries(vars)) html.style.setProperty(k, String(v));
     doc.body.className = "m-0 min-h-screen bg-white text-zinc-900 antialiased dark:bg-zinc-950 dark:text-zinc-100";
     // A demo that manages its own theme (e.g. ThemeToggle) may apply it while mounting; the preview switch wins
     const raf = requestAnimationFrame(apply);
     return () => cancelAnimationFrame(raf);
-  }, [dark, vars, mount, refreshKey]);
+  }, [dark, vars, mount, refreshKey, dir]);
 
   return (
     <>

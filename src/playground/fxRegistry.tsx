@@ -41,6 +41,15 @@ const section = (id: string, name: string, comp: string, node: (v: Values) => Re
   code: (v, cls) => `<LandingTheme theme="${s(v, "theme")}">\n  ${el(comp, { className: cls })}\n</LandingTheme>`,
 });
 
+const LANDING_NAMES: Record<string, [string, string]> = {
+  saas: ["SaaS", "Product launch page: glass nav, parallax / zoom / split hero, logo marquee, word-by-word statement, bento, pinned steps, horizontal gallery, stacking cards, stats, testimonials and a circle-reveal CTA."],
+  portfolio: ["Portfolio", "Personal portfolio: giant letter-by-letter name hero, staggered project grid with parallax and hover reveals, stats, testimonials and contact CTA."],
+  agency: ["Agency", "Studio site: zoom hero, client logos, hover-reveal services list, statement, stacking case cards, stats and CTA."],
+  ecommerce: ["Ecommerce", "Store front: split hero, press logos, product grid with add-to-cart and a floating cart pill, brand statement and CTA."],
+  marketplace: ["Marketplace", "Two-sided marketplace: search hero over a mesh background, category tiles, verified listing cards, pinned how-it-works steps and CTA."],
+  dashboard: ["Dashboard product", "Analytics product page: zoom hero, integrations marquee, feature bento, pinned steps, horizontal module gallery, stats and CTA."],
+};
+
 export const fxEntries: ComponentEntry[] = [
   /* ── Unique ── */
   {
@@ -167,12 +176,12 @@ export const fxEntries: ComponentEntry[] = [
   section("section-footer", "Footer", "LandingFooter", () => <LandingFooter />, "Link columns over a giant parallax wordmark."),
 
   /* ── Landing ── */
-  {
-    id: "landing-page", name: "Landing pages", category: "Landing",
-    description: "Six complete landing pages (SaaS, portfolio, agency, ecommerce, marketplace, dashboard product) in three themes, built from the sections. Each has scroll effects; the SaaS one has built from the sections: progress bar, glass nav, parallax / zoom / split hero, logo marquee, word-by-word statement, bento, pinned steps, horizontal gallery, stacking cards, counters, testimonial wall, circle-reveal CTA and footer. Scroll inside the preview.",
+  ...landingKinds.map((kind): ComponentEntry => ({
+    id: `landing-${kind}`, name: LANDING_NAMES[kind][0], category: "Landing",
+    description: LANDING_NAMES[kind][1] + " Scroll inside the preview to see the effects.",
     typeName: "LandingPageProps", imports: ["LandingPage"], sourceFile: "landing/Kinds", bare: true, previewHeight: 820,
-    controls: [{ type: "select", name: "kind", label: "page type", options: [...landingKinds], default: "saas" }, { type: "select", name: "theme", options: THEMES, default: "noir" }, { type: "select", name: "hero", label: "hero (saas)", options: ["parallax", "zoom", "split"], default: "parallax" }, { type: "text", name: "brand", default: "" }],
-    render: (v, cls) => <LandingPage key={s(v, "kind") + s(v, "theme") + s(v, "hero")} kind={s(v, "kind") as never} theme={s(v, "theme") as never} hero={s(v, "hero") as never} brand={s(v, "brand") || undefined} className={cls} />,
-    code: (v, cls) => el("LandingPage", { ...diff({ kind: s(v, "kind"), theme: s(v, "theme"), hero: s(v, "hero") }, { kind: "saas", theme: "noir", hero: "parallax" }), brand: s(v, "brand") || undefined, contained: false, className: cls }),
-  },
+    controls: [{ type: "select", name: "theme", options: THEMES, default: "noir" }, ...(kind === "saas" ? [{ type: "select" as const, name: "hero", options: ["parallax", "zoom", "split"], default: "parallax" }] : []), { type: "text", name: "brand", default: "" }],
+    render: (v, cls) => <LandingPage key={s(v, "theme") + s(v, "hero")} kind={kind} theme={s(v, "theme") as never} hero={(s(v, "hero") || undefined) as never} brand={s(v, "brand") || undefined} className={cls} />,
+    code: (v, cls) => el("LandingPage", { kind, ...diff({ theme: s(v, "theme"), hero: s(v, "hero") }, { theme: "noir", hero: "parallax" }), brand: s(v, "brand") || undefined, className: cls }),
+  })),
 ];

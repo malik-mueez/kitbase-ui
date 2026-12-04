@@ -4,10 +4,11 @@ import { ThemeToggle, useTheme } from "../lib";
 import { defaultsFor, registry, type Values } from "./registry";
 import { wrapJsx, wrapTsx } from "./codegen";
 import { PreviewFrame } from "./components/PreviewFrame";
+import { Overview } from "./components/Overview";
 import { CodeBlock, CopyButton } from "./components/CodeBlock";
 import { Controls, fieldClass } from "./components/Controls";
 
-const sources = import.meta.glob(["../lib/components/*.tsx", "../lib/blocks/*.tsx", "../lib/dashboard/*.tsx"], { query: "?raw", import: "default", eager: true }) as Record<string, string>;
+const sources = import.meta.glob(["../lib/components/*.tsx", "../lib/blocks/*.tsx", "../lib/dashboard/*.tsx", "../lib/fx/*.tsx", "../lib/landing/*.tsx"], { query: "?raw", import: "default", eager: true }) as Record<string, string>;
 const cnSource = (import.meta.glob("../lib/utils/cn.ts", { query: "?raw", import: "default", eager: true }) as Record<string, string>)["../lib/utils/cn.ts"];
 
 const VIEWPORTS = [
@@ -18,9 +19,11 @@ const VIEWPORTS = [
 
 const PRESETS = ["#155dfc", "#fa8c15", "#003366", "#7c3aed", "#e11d48", "#18181b"];
 const TABS = [
-  { id: "components", label: "Components", cats: ["Foundations", "Layout", "Actions", "Forms", "Data", "Display", "Feedback", "Overlays", "Loaders", "Navigation", "Filters", "Dashboard", "Charts"] },
+  { id: "components", label: "Components", cats: ["Foundations", "Layout", "Actions", "Forms", "Data", "Display", "Feedback", "Overlays", "Loaders", "Navigation", "Filters", "Dashboard", "Charts", "Advanced"] },
   { id: "sections", label: "Sections", cats: ["Sections"] },
-  { id: "pages", label: "Pages", cats: ["Dashboards", "Pages"] },
+  { id: "dashboards", label: "Dashboards", cats: ["Dashboards", "Customizer"] },
+  { id: "apps", label: "Apps", cats: ["Apps"] },
+  { id: "pages", label: "Pages", cats: ["Pages"] },
   { id: "unique", label: "Unique", cats: ["Buttons FX", "Toggles FX", "Text FX", "Cards FX", "Backgrounds", "Scroll FX", "Auth FX"] },
   { id: "landing", label: "Landing", cats: ["Landing"] },
 ] as const;
@@ -82,7 +85,9 @@ export function App() {
   // Preview follows the app theme; the Light/Dark switch above the preview overrides it until the app theme changes
   const [previewDark, setPreviewDark] = useState(appDark);
   useEffect(() => setPreviewDark(appDark), [appDark]);
-  const [activeId, setActiveId] = useState(() => (location.hash.slice(1) || "foundations"));
+  const [activeId, setActiveId] = useState(() => (location.hash.slice(1).startsWith("overview") ? "" : location.hash.slice(1)) || "foundations");
+  // antd-style overview grid for a tab; opens on first visit and when a header tab is clicked
+  const [overview, setOverview] = useState<string | null>(() => (!location.hash || location.hash.startsWith("#overview") ? location.hash.slice(10) || "components" : null));
   const entry = registry.find((e) => e.id === activeId) ?? registry[0];
   const [values, setValues] = useState<Values>(() => defaultsFor(entry));
   const [className, setClassName] = useState("");
@@ -92,6 +97,7 @@ export function App() {
   const [radius, setRadius] = useState(() => store("pg3:radius", 0.375));
   const [font, setFont] = useState(() => store("pg3:font", FONTS[0].value));
   const [query, setQuery] = useState("");
+  const [rtl, setRtl] = useState(false);
 
   useEffect(() => { document.title = `${brand.name} — Style guide`; }, []);
   useEffect(() => { save("pg3:primary", primary); save("pg3:radius", radius); save("pg3:font", font); }, [primary, radius, font]);
@@ -99,6 +105,7 @@ export function App() {
   const select = (id: string) => {
     const next = registry.find((e) => e.id === id)!;
     setActiveId(id);
+    setOverview(null);
     setValues(defaultsFor(next));
     setClassName("");
     history.replaceState(null, "", `#${id}`);
@@ -115,7 +122,7 @@ export function App() {
   const themeCss = `:root {\n  --ui-primary: ${primary};\n  --ui-primary-foreground: #ffffff;\n  --ui-radius: ${radius}rem;\n  --ui-font-display: ${font};\n}`;
 
   const vp = VIEWPORTS.find((v) => v.id === viewport)!;
-  const tab = tabOf(entry);
+  const tab = (overview && TABS.find((t) => t.id === overview)) || tabOf(entry);
   const inTab = registry.filter((e) => tabOf(e).id === tab.id);
   const filtered = inTab.filter((e) => e.name.toLowerCase().includes(query.toLowerCase()));
 
@@ -137,9 +144,9 @@ export function App() {
             const first = registry.find((e) => tabOf(e).id === t.id);
             if (!first) return null;
             return (
-              <button key={t.id} onClick={() => { select(first.id); setQuery(""); }} aria-current={t.id === tab.id ? "page" : undefined}
+              <button key={t.id} onClick={() => { setOverview(t.id); setQuery(""); history.replaceState(null, "", `#overview-${t.id}`); }} aria-current={t.id === tab.id ? "page" : undefined}
                 className={`shrink-0 rounded-full px-3.5 py-1.5 text-sm font-medium transition ${t.id === tab.id ? "bg-zinc-900 text-white dark:bg-white dark:text-zinc-900" : "text-zinc-600 hover:bg-zinc-100 dark:text-zinc-400 dark:hover:bg-zinc-800"}`}>
-                {t.label}{t.id === "unique" && <span className="ml-1.5 rounded-full bg-[#fa8c15] px-1.5 py-px text-[10px] font-bold text-white">NEW</span>}
+                {t.label}{(t.id === "unique" || t.id === "apps") && <span className="ml-1.5 rounded-full bg-[#fa8c15] px-1.5 py-px text-[10px] font-bold text-white">NEW</span>}
               </button>
             );
           })}
@@ -159,6 +166,10 @@ export function App() {
             </select>
           </div>
           <div className="hidden p-3 lg:block">
+            <button onClick={() => { setOverview(tab.id); history.replaceState(null, "", `#overview-${tab.id}`); }}
+              className={`mb-2 block w-full rounded-md px-2 py-1.5 text-left text-sm font-medium transition ${overview ? "text-white" : "text-zinc-600 hover:bg-zinc-50 dark:text-zinc-400 dark:hover:bg-zinc-800/50"}`} style={overview ? { background: primary } : undefined}>
+              {tab.label} overview
+            </button>
             <input placeholder={`Search ${tab.label.toLowerCase()}…`} value={query} onChange={(e) => setQuery(e.target.value)} className={fieldClass} />
             {tab.cats.map((cat) => {
               const items = filtered.filter((e) => catOf(e) === cat);
@@ -168,7 +179,7 @@ export function App() {
                   <p className="px-2 pb-1 text-[11px] font-semibold tracking-wider text-zinc-400 uppercase">{cat}</p>
                   {items.map((e) => (
                     <button key={e.id} onClick={() => select(e.id)}
-                      className={`block w-full rounded-md px-2 py-1.5 text-left text-sm transition ${e.id === entry.id ? "bg-zinc-100 font-medium text-zinc-900 dark:bg-zinc-800 dark:text-white" : "text-zinc-600 hover:bg-zinc-50 dark:text-zinc-400 dark:hover:bg-zinc-800/50"}`}>
+                      className={`block w-full rounded-md px-2 py-1.5 text-left text-sm transition ${!overview && e.id === entry.id ? "bg-zinc-100 font-medium text-zinc-900 dark:bg-zinc-800 dark:text-white" : "text-zinc-600 hover:bg-zinc-50 dark:text-zinc-400 dark:hover:bg-zinc-800/50"}`}>
                       {e.name}
                     </button>
                   ))}
@@ -180,7 +191,7 @@ export function App() {
 
         {/* Main */}
         <main className="min-w-0 flex-1 overflow-y-auto">
-          <div className={`mx-auto space-y-5 p-4 sm:p-6 ${entry.bare ? "max-w-[1400px]" : "max-w-5xl"}`}>
+          {overview ? <Overview title={tab.label} accent={primary} onOpen={select} groups={tab.cats.map((cat) => ({ cat, items: inTab.filter((e) => catOf(e) === cat) }))} /> : <div className={`mx-auto space-y-5 p-4 sm:p-6 ${entry.bare ? "max-w-[1400px]" : "max-w-5xl"}`}>
             <div>
               <h1 className="text-2xl font-bold tracking-tight">{entry.name}</h1>
               <p className="mt-1 text-sm text-zinc-500">{entry.description}</p>
@@ -199,6 +210,7 @@ export function App() {
                   ))}
                 </div>
                 <div className="flex items-center gap-3">
+                  <button onClick={() => setRtl(!rtl)} aria-pressed={rtl} title="Preview right-to-left (Arabic, Urdu)" className={`rounded-lg px-2.5 py-1 text-xs font-medium transition ${rtl ? "bg-zinc-900 text-white dark:bg-white dark:text-zinc-900" : "bg-zinc-100 text-zinc-500 dark:bg-zinc-800"}`}>RTL</button>
                   <span className="text-xs text-zinc-400 tabular-nums">{vp.width ? `${vp.width}px` : "100%"}</span>
                   <div className="flex rounded-lg bg-zinc-100 p-0.5 text-xs font-medium dark:bg-zinc-800">
                     {[false, true].map((d) => (
@@ -212,7 +224,7 @@ export function App() {
               <div className="overflow-x-auto bg-[radial-gradient(circle,_rgb(0_0_0/0.06)_1px,_transparent_1px)] bg-[size:16px_16px] p-3 dark:bg-[radial-gradient(circle,_rgb(255_255_255/0.06)_1px,_transparent_1px)]">
                 <div className="mx-auto overflow-hidden rounded-lg border border-zinc-200 shadow-sm transition-[max-width] duration-300 dark:border-zinc-800"
                   style={{ maxWidth: vp.width || "100%", minWidth: vp.width || undefined }}>
-                  <PreviewFrame key={entry.bare ? "bare" : "center"} refreshKey={entry.id} bare={entry.bare} dark={previewDark} vars={vars} height={entry.previewHeight ?? 340}>{entry.render(values, className.trim())}</PreviewFrame>
+                  <PreviewFrame key={entry.bare ? "bare" : "center"} refreshKey={entry.id} bare={entry.bare} dark={previewDark} dir={rtl ? "rtl" : "ltr"} vars={vars} height={entry.previewHeight ?? 340}>{entry.render(values, className.trim())}</PreviewFrame>
                 </div>
               </div>
             </section>
@@ -231,11 +243,11 @@ export function App() {
               </div>
               <CodeBlock code={code[codeTab]} />
             </section>
-          </div>
+          </div>}
         </main>
 
         {/* Customization panel */}
-        <aside className="shrink-0 space-y-6 border-zinc-200 bg-white p-4 lg:w-72 lg:overflow-y-auto lg:border-l dark:border-zinc-800 dark:bg-zinc-900">
+        <aside hidden={!!overview} className="shrink-0 space-y-6 border-zinc-200 bg-white p-4 lg:w-72 lg:overflow-y-auto lg:border-l dark:border-zinc-800 dark:bg-zinc-900">
           <section>
             <div className="mb-3 flex items-center justify-between">
               <h2 className="text-sm font-semibold">Props</h2>

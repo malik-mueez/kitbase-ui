@@ -42,7 +42,7 @@ export interface DashboardPageProps {
 const STATUS_TONE: Record<DashboardOrder["status"], StatusTone> = { Paid: "success", Pending: "warning", Refunded: "info", Failed: "danger" };
 
 /** A complete admin dashboard: sidebar, topbar, KPIs, charts, a data table and an activity feed. */
-export function DashboardPage({ brand = "Acme", title = "Overview", user = { name: "Ayesha Khan", email: "ayesha@acme.io", role: "Admin" }, nav, stats, revenue, channels, orders, activity, topSellers, sidebarVariant = "light", defaultCollapsed = false, statVariant = "default", loading = false, currency = "$", className }: DashboardPageProps) {
+export function DashboardPage({ brand = "Acme", title = "Overview", user = { name: "Malik Mueez", email: "mueez@acme.io", role: "Admin" }, nav, stats, revenue, channels, orders, activity, topSellers, sidebarVariant = "light", defaultCollapsed = false, statVariant = "default", loading = false, currency = "$", className }: DashboardPageProps) {
   const [active, setActive] = useState(nav[0]?.items[0]?.id);
   const [collapsed, setCollapsed] = useState(defaultCollapsed);
   const [drawer, setDrawer] = useState(false);
